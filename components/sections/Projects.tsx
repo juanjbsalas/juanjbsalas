@@ -159,23 +159,25 @@ function InvoiceXchangeCard() {
               >
                 <ChevronRight size={16} />
               </button>
-              <div className="absolute bottom-2 left-0 right-0 flex justify-center gap-0">
-                {INVOICE_IMAGES.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setCurrent(i)}
-                    aria-label={`Go to image ${i + 1}`}
-                    aria-current={i === current ? 'true' : undefined}
-                    className="w-6 h-6 flex items-center justify-center"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                        i === current ? 'bg-camo-700' : 'bg-white/70'
-                      }`}
-                    />
-                  </button>
-                ))}
+              <div className="absolute bottom-2 left-0 right-0 flex justify-center">
+                <div className="flex rounded-full bg-surface/80 shadow">
+                  {INVOICE_IMAGES.map((_, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setCurrent(i)}
+                      aria-label={`Go to image ${i + 1}`}
+                      aria-current={i === current ? 'true' : undefined}
+                      className="w-6 h-6 flex items-center justify-center"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`w-2 h-2 rounded-full border border-camo-700 transition-colors ${
+                          i === current ? 'bg-camo-700' : ''
+                        }`}
+                      />
+                    </button>
+                  ))}
+                </div>
               </div>
               <PauseButton playing={playing} onToggle={() => setPlaying(!playing)} />
             </div>
