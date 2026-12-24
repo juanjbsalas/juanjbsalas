@@ -27,6 +27,11 @@
     color-scheme: dark;
   }
 
+  /* Keep focused and scrolled-to elements below the fixed navbar */
+  html {
+    scroll-padding-top: 5rem;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;

@@ -12,8 +12,14 @@ import Contact from '@/components/sections/Contact'
 export default function Home() {
   return (
     <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-surface focus:text-camo-900 focus:shadow"
+      >
+        Skip to main content
+      </a>
       <Navbar />
-      <main>
+      <main id="main">
         {/* Home — hero + currently building */}
         <section id="home">
           <Hero />
