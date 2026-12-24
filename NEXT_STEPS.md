@@ -21,5 +21,5 @@ Improvements still to do on juansalas.dev, most important first.
 
 - [ ] **Run a Lighthouse audit** (Chrome DevTools → Lighthouse) and aim for 90+ in every category. Likely weak spots: the Smart Koozie video and the large camo background images.
 - [ ] **Add Cloudflare Web Analytics** (free, no cookie banner). In Cloudflare go to Analytics & Logs → Web Analytics, add juansalas.dev, and paste the script tag into `app/layout.tsx`.
-- [ ] **Run lint in CI.** Add `- run: npm run lint` before `npm run build` in `.github/workflows/deploy.yml` so mistakes fail the build instead of going live.
+- [x] **Run lint in CI.** Add `- run: npm run lint` before `npm run build` in `.github/workflows/deploy.yml` so mistakes fail the build instead of going live. (covered: `next build` lints and fails on errors)
 - [ ] **Optional: turn on Cloudflare's proxy.** Once HTTPS works, you can turn the orange clouds back on in Cloudflare DNS. If you do, set SSL/TLS mode to **Full** (not Flexible, which causes a redirect loop).
