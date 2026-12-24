@@ -73,7 +73,7 @@ Find more projects 👉 [here](https://github.com/juanjbsalas?tab=repositories)!
   <a href="https://www.linkedin.com/in/juanjbsalas/" target="_blank">
     <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/>
   </a>
-  <a href="mailto:juanjbsalas@gmail.com">
+  <a href="mailto:jbsalas05@gmail.com">
     <img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white"/>
   </a>
   <a href="https://juanjbsalas.github.io/Global-Voyage/" target="_blank">
