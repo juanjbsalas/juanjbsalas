@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
-import { ChevronLeft, ChevronRight, Trophy } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Pause, Play, Trophy } from 'lucide-react'
 import SectionWrapper from '@/components/SectionWrapper'
 import ProjectCard, { ProjectLinks } from '@/components/ProjectCard'
 import type { Project } from '@/components/ProjectCard'
@@ -41,29 +41,38 @@ const SIMPLE_PROJECTS: Project[] = [
   },
 ]
 
+function PauseButton({ playing, onToggle }: { playing: boolean; onToggle: () => void }) {
+  const Icon = playing ? Pause : Play
+  return (
+    <button
+      onClick={onToggle}
+      aria-label={playing ? 'Pause slideshow' : 'Play slideshow'}
+      className="absolute bottom-2 right-2 p-1 rounded-full bg-surface/80 hover:bg-surface text-camo-700 shadow transition-colors"
+    >
+      <Icon size={16} aria-hidden="true" />
+    </button>
+  )
+}
+
 function InvoiceXchangeCard() {
   const [current, setCurrent] = useState(0)
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
-
-  const startTimer = () => {
-    if (timerRef.current) clearInterval(timerRef.current)
-    timerRef.current = setInterval(() => {
-      setCurrent((c) => (c + 1) % INVOICE_IMAGES.length)
-    }, 5000)
-  }
+  const [playing, setPlaying] = useState(false)
 
   useEffect(() => {
-    startTimer()
-    return () => { if (timerRef.current) clearInterval(timerRef.current) }
+    setPlaying(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   }, [])
 
-  const go = (index: number) => {
-    setCurrent(index)
-    startTimer()
-  }
+  // Depends on `current` so that picking a slide restarts the countdown
+  useEffect(() => {
+    if (!playing) return
+    const id = setInterval(() => {
+      setCurrent((c) => (c + 1) % INVOICE_IMAGES.length)
+    }, 5000)
+    return () => clearInterval(id)
+  }, [playing, current])
 
-  const prev = () => go((current === 0 ? INVOICE_IMAGES.length - 1 : current - 1))
-  const next = () => go((current + 1) % INVOICE_IMAGES.length)
+  const prev = () => setCurrent((current === 0 ? INVOICE_IMAGES.length - 1 : current - 1))
+  const next = () => setCurrent((current + 1) % INVOICE_IMAGES.length)
 
   return (
     <div className="relative bg-surface rounded-2xl border border-camo-100 border-l-4 border-l-camo-700 shadow-sm overflow-hidden mb-6">
@@ -150,18 +159,25 @@ function InvoiceXchangeCard() {
               >
                 <ChevronRight size={16} />
               </button>
-              <div className="absolute bottom-2 left-0 right-0 flex justify-center gap-1.5">
+              <div className="absolute bottom-2 left-0 right-0 flex justify-center gap-0">
                 {INVOICE_IMAGES.map((_, i) => (
                   <button
                     key={i}
-                    onClick={() => go(i)}
+                    onClick={() => setCurrent(i)}
                     aria-label={`Go to image ${i + 1}`}
-                    className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                      i === current ? 'bg-camo-700' : 'bg-white/70'
-                    }`}
-                  />
+                    aria-current={i === current ? 'true' : undefined}
+                    className="w-6 h-6 flex items-center justify-center"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                        i === current ? 'bg-camo-700' : 'bg-white/70'
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
+              <PauseButton playing={playing} onToggle={() => setPlaying(!playing)} />
             </div>
           </div>
         </div>
@@ -229,8 +245,15 @@ const KOOZIE_SLIDES = [
 function SmartKoozieCard() {
   const [current, setCurrent] = useState(0)
   const [visible, setVisible] = useState(true)
+  const [playing, setPlaying] = useState(false)
+  const videoRef = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
+    setPlaying(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  }, [])
+
+  useEffect(() => {
+    if (!playing) return
     const id = setInterval(() => {
       setVisible(false)
       setTimeout(() => {
@@ -239,7 +262,16 @@ function SmartKoozieCard() {
       }, 300)
     }, 3000)
     return () => clearInterval(id)
-  }, [])
+  }, [playing])
+
+  // Depends on `current` because the video element is remounted when its slide comes back
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    // play() rejects if the browser blocks playback; the poster stays up
+    if (playing) video.play().catch(() => {})
+    else video.pause()
+  }, [playing, current])
 
   const slide = KOOZIE_SLIDES[current]
 
@@ -250,9 +282,9 @@ function SmartKoozieCard() {
         {slide.type === 'video' ? (
           <video
             key="koozie-video"
+            ref={videoRef}
             src={slide.src}
             poster="/images/smartkoozie/poster.png"
-            autoPlay
             muted
             loop
             playsInline
@@ -269,6 +301,7 @@ function SmartKoozieCard() {
           />
         )}
         </div>
+        <PauseButton playing={playing} onToggle={() => setPlaying(!playing)} />
       </div>
       <div className="flex flex-col flex-1 p-5 gap-3">
         <h3 className="font-semibold text-camo-900 text-xl leading-snug">Smart Koozie</h3>
