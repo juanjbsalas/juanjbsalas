@@ -75,7 +75,7 @@ export default function About() {
 
         {/* Skills — 2 cols */}
         <div className="lg:col-span-2">
-          <h3 className="text-sm font-semibold text-camo-900/50 uppercase tracking-widest mb-4">
+          <h3 className="text-sm font-semibold text-camo-900/65 uppercase tracking-widest mb-4">
             Technologies &amp; Tools
           </h3>
           <div className="flex flex-wrap gap-2">

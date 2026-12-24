@@ -45,8 +45,8 @@ export default function CurrentlyBuilding() {
                   {project.status}
                 </span>
               </div>
-              <p className="text-sm font-medium text-camo-500 mb-2">{project.platform}</p>
-              <p className="text-base text-camo-900/60 leading-relaxed">{project.description}</p>
+              <p className="text-sm font-medium text-camo-700 mb-2">{project.platform}</p>
+              <p className="text-base text-camo-900/65 leading-relaxed">{project.description}</p>
             </div>
 
             {project.tech.length > 0 && (
@@ -63,7 +63,7 @@ export default function CurrentlyBuilding() {
             )}
 
             {project.status === 'Stealth' && (
-              <div className="flex items-center gap-1.5 text-sm text-camo-900/40">
+              <div className="flex items-center gap-1.5 text-sm text-camo-900/65">
                 <Lock size={12} />
                 <span>Details withheld for business reasons</span>
               </div>

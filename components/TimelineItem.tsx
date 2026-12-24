@@ -52,7 +52,7 @@ export default function TimelineItem({
               <p className="text-camo-700 font-medium text-base">{company}</p>
             </div>
           </div>
-          {dates && <time className="text-base text-camo-900/50 whitespace-nowrap">{dates}</time>}
+          {dates && <time className="text-base text-camo-900/65 whitespace-nowrap">{dates}</time>}
         </div>
 
         {bullets && bullets.length > 0 && (

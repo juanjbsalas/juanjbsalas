@@ -35,7 +35,7 @@ export default function Contact() {
         <h2 className="text-3xl sm:text-4xl font-bold text-camo-900 tracking-tight mb-3">
           Contact
         </h2>
-        <p className="text-camo-900/60 text-lg leading-relaxed max-w-xl mx-auto">
+        <p className="text-camo-900/65 text-lg leading-relaxed max-w-xl mx-auto">
           I&apos;m always looking to learn something new and meet new people. Whether
           you have an opportunity, a question, or just want to say hi, my inbox is open.
         </p>
@@ -55,7 +55,7 @@ export default function Contact() {
               <Icon size={18} aria-hidden="true" />
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="text-sm font-semibold text-camo-900/40 uppercase tracking-wider">
+              <span className="text-sm font-semibold text-camo-900/65 uppercase tracking-wider">
                 {label}
               </span>
               <span className="text-base font-medium text-camo-900 truncate">{display}</span>

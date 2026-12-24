@@ -21,7 +21,7 @@ export default function Hero() {
             Open for Spring 2027, Summer 2027, and Fall 2027 opportunities
           </div>
           {/* Closed badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-red-300 bg-red-50 text-sm font-medium text-red-600 dark:border-red-800 dark:bg-red-950/50 dark:text-red-300">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-red-300 bg-red-50 text-sm font-medium text-red-700 dark:border-red-800 dark:bg-red-950/50 dark:text-red-300">
             <span className="w-2 h-2 rounded-full bg-red-500" aria-hidden="true" />
             Closed for Fall 2026 internships/co-ops
           </div>
@@ -37,7 +37,7 @@ export default function Hero() {
 
         {/* Subtitle */}
         <p
-          className="flex items-center justify-center gap-2 flex-wrap text-xl sm:text-2xl text-camo-900/60 font-medium mb-4 animate-fade-up"
+          className="flex items-center justify-center gap-2 flex-wrap text-xl sm:text-2xl text-camo-900/65 font-medium mb-4 animate-fade-up"
           style={{ animationFillMode: 'both', animationDelay: '200ms' }}
         >
           CS &amp; Applied Math ·&nbsp;
@@ -79,7 +79,7 @@ export default function Hero() {
         style={{ animationFillMode: 'both', animationDelay: '700ms' }}
         aria-hidden="true"
       >
-        <span className="text-sm text-camo-900/30 tracking-widest uppercase">Scroll</span>
+        <span className="text-sm text-camo-900/65 tracking-widest uppercase">Scroll</span>
         <div className="w-px h-8 bg-gradient-to-b from-camo-300 to-transparent" />
       </div>
     </div>

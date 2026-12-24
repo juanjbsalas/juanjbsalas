@@ -100,7 +100,7 @@ function InvoiceXchangeCard() {
               <p className="text-camo-700 font-medium text-base mb-2">
                 A multi-sided invoice factoring platform for the agricultural supply chain.
               </p>
-              <p className="text-camo-900/60 text-base leading-relaxed">
+              <p className="text-camo-900/65 text-base leading-relaxed">
                 Suppliers get paid within 24 hours. Manufacturers keep their payment terms.
                 Investors earn a predictable 8% APY on asset-backed deals. Built and pitched
                 at Winthrop University&apos;s hackathon, where it earned an honorary mention.
@@ -127,7 +127,7 @@ function InvoiceXchangeCard() {
 
           {/* Right: auto-sliding image carousel */}
           <div className="flex flex-col gap-2">
-            <p className="text-sm font-semibold text-camo-900/50 uppercase tracking-widest">Preview</p>
+            <p className="text-sm font-semibold text-camo-900/65 uppercase tracking-widest">Preview</p>
             <div className="relative rounded-lg overflow-hidden bg-camo-100 aspect-video">
               <Image
                 src={INVOICE_IMAGES[current]}
@@ -295,7 +295,7 @@ export default function Projects() {
         <h2 className="text-3xl sm:text-4xl font-bold text-camo-900 tracking-tight">
           Projects
         </h2>
-        <p className="mt-3 text-camo-900/60 text-lg max-w-xl">
+        <p className="mt-3 text-camo-900/65 text-lg max-w-xl">
           A selection of projects across web development and embedded systems.
         </p>
       </div>
