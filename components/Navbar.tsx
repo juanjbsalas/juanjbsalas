@@ -69,7 +69,7 @@ export default function Navbar() {
           <button
             onClick={() => handleNavClick('#home')}
             className="text-camo-900 font-semibold text-xl tracking-tight hover:text-camo-700 transition-colors"
-            aria-label="Go to top"
+            aria-label="JS, go to top"
           >
             JS
           </button>

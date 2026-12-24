@@ -235,11 +235,31 @@ function HotelLensCard() {
 
 const KOOZIE_SLIDES = [
   { type: 'video' as const, src: '/images/smartkoozie/2.mp4' },
-  { type: 'image' as const, src: '/images/smartkoozie/anatomy.png' },
-  { type: 'image' as const, src: '/images/smartkoozie/flow.png' },
-  { type: 'image' as const, src: '/images/smartkoozie/overview.png' },
-  { type: 'image' as const, src: '/images/smartkoozie/prototype.png' },
-  { type: 'image' as const, src: '/images/smartkoozie/smartkoozieapp.png' },
+  {
+    type: 'image' as const,
+    src: '/images/smartkoozie/anatomy.png',
+    alt: 'Smart Koozie 3D model labeling the can holder, cooler slot, PCB mount, magnetic fasteners and battery compartment',
+  },
+  {
+    type: 'image' as const,
+    src: '/images/smartkoozie/flow.png',
+    alt: "Flowchart of the Smart Koozie app: connect over Bluetooth, turn the cooler on until the drink is cool enough, then power off when it's finished",
+  },
+  {
+    type: 'image' as const,
+    src: '/images/smartkoozie/overview.png',
+    alt: 'System diagram: the phone app talks over Bluetooth to an Arduino, which reads an IR thermometer and switches a thermoelectric cooler through a MOSFET',
+  },
+  {
+    type: 'image' as const,
+    src: '/images/smartkoozie/prototype.png',
+    alt: 'Smart Koozie circuit board layout with the MOSFET and the battery, cooler and temperature sensor connectors',
+  },
+  {
+    type: 'image' as const,
+    src: '/images/smartkoozie/smartkoozieapp.png',
+    alt: 'Smart Koozie phone app showing a current temperature of 52.4°F and an on/off switch',
+  },
 ]
 
 function SmartKoozieCard() {
@@ -284,6 +304,7 @@ function SmartKoozieCard() {
             key="koozie-video"
             ref={videoRef}
             src={slide.src}
+            aria-label="Video of the Smart Koozie skeleton"
             poster="/images/smartkoozie/poster.png"
             muted
             loop
@@ -294,7 +315,7 @@ function SmartKoozieCard() {
           <Image
             key={slide.src}
             src={slide.src}
-            alt="Smart Koozie"
+            alt={slide.alt}
             fill
             className="object-cover"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

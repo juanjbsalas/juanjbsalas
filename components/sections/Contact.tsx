@@ -48,7 +48,6 @@ export default function Contact() {
             href={href}
             target={external ? '_blank' : undefined}
             rel={external ? 'noopener noreferrer' : undefined}
-            aria-label={label}
             className="flex items-center gap-4 p-4 bg-surface rounded-xl border border-camo-100 hover:border-camo-300 hover:shadow-sm transition-all group"
           >
             <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-camo-100 text-camo-700 group-hover:bg-camo-700 group-hover:text-cream transition-colors flex-shrink-0">
