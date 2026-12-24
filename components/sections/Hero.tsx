@@ -53,14 +53,6 @@ export default function Hero() {
           </span>
         </p>
 
-        {/* Tagline */}
-        {/* <p
-          className="text-lg sm:text-xl text-camo-500 italic mb-10 animate-fade-up"
-          style={{ animationFillMode: 'both', animationDelay: '300ms' }}
-        >
-          Building invoice investment marketplace using Typescript + AI technologies
-        </p> */}
-
         {/* CTA Buttons */}
         <div
           className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up"

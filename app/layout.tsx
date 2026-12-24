@@ -36,7 +36,7 @@ export const metadata: Metadata = {
       'CS & Applied Math student at Wofford College. Building full-stack web apps and software tools.',
     url: 'https://juansalas.dev',
     siteName: 'Juan Salas Portfolio',
-    // Preview image comes from app/opengraph-image.tsx
+    // Preview image comes from app/opengraph-image.png
     locale: 'en_US',
     type: 'website',
   },
