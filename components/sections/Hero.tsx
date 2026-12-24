@@ -3,7 +3,7 @@
 import Image from 'next/image'
 
 const scrollTo = (id: string) => {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
 }
 
 export default function Hero() {
@@ -12,12 +12,12 @@ export default function Hero() {
       <div className="max-w-3xl mx-auto">
         {/* Availability badges */}
         <div
-          className="flex flex-col items-center gap-2 mb-8 animate-fade-in"
+          className="flex flex-col items-center gap-2 mb-8 motion-safe:animate-fade-in"
           style={{ animationFillMode: 'both' }}
         >
           {/* Open badge */}
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-green-300 bg-green-50 text-sm font-medium text-green-700 dark:border-green-800 dark:bg-green-950/50 dark:text-green-300">
-            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" aria-hidden="true" />
+            <span className="w-2 h-2 rounded-full bg-green-500 motion-safe:animate-pulse" aria-hidden="true" />
             Open for Spring 2027, Summer 2027, and Fall 2027 opportunities
           </div>
           {/* Closed badge */}
@@ -29,7 +29,7 @@ export default function Hero() {
 
         {/* Name */}
         <h1
-          className="text-5xl sm:text-6xl lg:text-7xl font-bold text-camo-900 tracking-tight leading-none mb-5 animate-fade-up"
+          className="text-5xl sm:text-6xl lg:text-7xl font-bold text-camo-900 tracking-tight leading-none mb-5 motion-safe:animate-fade-up"
           style={{ animationFillMode: 'both', animationDelay: '100ms' }}
         >
           Juan Salas
@@ -37,7 +37,7 @@ export default function Hero() {
 
         {/* Subtitle */}
         <p
-          className="flex items-center justify-center gap-2 flex-wrap text-xl sm:text-2xl text-camo-900/65 font-medium mb-4 animate-fade-up"
+          className="flex items-center justify-center gap-2 flex-wrap text-xl sm:text-2xl text-camo-900/65 font-medium mb-4 motion-safe:animate-fade-up"
           style={{ animationFillMode: 'both', animationDelay: '200ms' }}
         >
           CS &amp; Applied Math ·&nbsp;
@@ -55,7 +55,7 @@ export default function Hero() {
 
         {/* CTA Buttons */}
         <div
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up"
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 motion-safe:animate-fade-up"
           style={{ animationFillMode: 'both', animationDelay: '400ms' }}
         >
           <button
@@ -75,7 +75,7 @@ export default function Hero() {
 
       {/* Scroll indicator */}
       <div
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 animate-fade-in"
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 motion-safe:animate-fade-in"
         style={{ animationFillMode: 'both', animationDelay: '700ms' }}
         aria-hidden="true"
       >

@@ -78,6 +78,9 @@ export default function CamoBackground() {
     setShapes(initial)
     shapesRef.current = initial
 
+    // No parallax or repositioning for visitors who prefer reduced motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
     const onScroll = () => {
       cancelAnimationFrame(rafRef.current)
       rafRef.current = requestAnimationFrame(handleScroll)

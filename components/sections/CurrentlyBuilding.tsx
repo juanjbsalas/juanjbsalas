@@ -26,7 +26,7 @@ export default function CurrentlyBuilding() {
   return (
     <SectionWrapper id="building" className="bg-camo-100/40">
       <div className="flex items-center gap-3 mb-8">
-        <div className="w-2 h-2 rounded-full bg-camo-500 animate-pulse" aria-hidden="true" />
+        <div className="w-2 h-2 rounded-full bg-camo-500 motion-safe:animate-pulse" aria-hidden="true" />
         <span className="text-base font-semibold text-camo-700 uppercase tracking-widest">
           Currently Building
         </span>

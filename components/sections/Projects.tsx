@@ -172,14 +172,14 @@ function InvoiceXchangeCard() {
 
 function HotelLensCard() {
   return (
-    <article className="group flex flex-col bg-surface rounded-xl border border-camo-100 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-camo-300">
+    <article className="group flex flex-col bg-surface rounded-xl border border-camo-100 overflow-hidden transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg hover:border-camo-300">
       {/* Header image area with hackathon badge */}
       <div className="relative aspect-video bg-camo-100 overflow-hidden flex items-center justify-center">
         <Image
           src="/images/hotellens.jpg"
           alt="HotelLens project screenshot"
           fill
-          className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          className="object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
         {/* Hackathon badge overlay */}
@@ -244,7 +244,7 @@ function SmartKoozieCard() {
   const slide = KOOZIE_SLIDES[current]
 
   return (
-    <article className="group flex flex-col bg-surface rounded-xl border border-camo-100 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-camo-300">
+    <article className="group flex flex-col bg-surface rounded-xl border border-camo-100 overflow-hidden transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg hover:border-camo-300">
       <div className="relative aspect-video bg-black overflow-hidden">
         <div className={`absolute inset-0 transition-opacity duration-300 ${visible ? 'opacity-100' : 'opacity-0'}`}>
         {slide.type === 'video' ? (

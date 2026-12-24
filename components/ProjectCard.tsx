@@ -53,7 +53,7 @@ export default function ProjectCard({ project, featured = false }: ProjectCardPr
   return (
     <article
       className={`group flex flex-col bg-surface rounded-xl border border-camo-100 overflow-hidden
-        transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-camo-300
+        transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-lg hover:border-camo-300
         ${featured ? 'ring-1 ring-camo-700/20' : ''}`}
     >
       {/* Project image */}
@@ -62,7 +62,7 @@ export default function ProjectCard({ project, featured = false }: ProjectCardPr
           src={image}
           alt={`${title} project screenshot`}
           fill
-          className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          className="object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
         {featured && (
