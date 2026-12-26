@@ -12,7 +12,7 @@ export default function Timeline({ items }: { items: TimelineEntry[] }) {
     <ol>
       {items.map((item, i) => (
         <li key={i}>
-          <TimelineItem {...item} isLast={i === items.length - 1} />
+          <TimelineItem {...item} endsSection={i === items.length - 1} />
         </li>
       ))}
     </ol>

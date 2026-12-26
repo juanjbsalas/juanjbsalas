@@ -2,12 +2,13 @@ import type { TimelineEntry } from '@/components/Timeline'
 import Waypoint from '@/components/Waypoint'
 
 interface TimelineItemProps extends TimelineEntry {
-  isLast?: boolean
+  /** Adds the space before the next section */
+  endsSection?: boolean
 }
 
-export default function TimelineItem({ role, company, dates, bullets, isLast = false }: TimelineItemProps) {
+export default function TimelineItem({ role, company, dates, bullets, endsSection = false }: TimelineItemProps) {
   return (
-    <Waypoint last={isLast} drawOnScroll className={isLast ? '' : 'pb-10'}>
+    <Waypoint drawOnScroll className={endsSection ? 'pb-24' : 'pb-10'}>
       <div className="max-w-2xl">
         <div className="flex flex-col gap-x-6 md:flex-row md:items-baseline md:justify-between">
           <h3 className="font-sans text-base font-normal text-camo-900/75">

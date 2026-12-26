@@ -1,75 +1,41 @@
-'use client'
-
-import { Mail, Github, Linkedin, ExternalLink } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
+import SectionLabel from '@/components/SectionLabel'
 import SectionWrapper from '@/components/SectionWrapper'
+import Waypoint from '@/components/Waypoint'
 
 const CONTACT_LINKS = [
-  {
-    icon: Mail,
-    label: 'Email',
-    href: 'mailto:jbsalas05@gmail.com',
-    display: 'jbsalas05@gmail.com',
-    external: false,
-  },
-  {
-    icon: Github,
-    label: 'GitHub',
-    href: 'https://github.com/juanjbsalas',
-    display: 'github.com/juanjbsalas',
-    external: true,
-  },
-  {
-    icon: Linkedin,
-    label: 'LinkedIn',
-    href: 'https://linkedin.com/in/juanjbsalas',
-    display: 'linkedin.com/in/juanjbsalas',
-    external: true,
-  },
+  { label: 'Email', href: 'mailto:jbsalas05@gmail.com', display: 'jbsalas05@gmail.com', external: false },
+  { label: 'GitHub', href: 'https://github.com/juanjbsalas', display: 'github.com/juanjbsalas', external: true },
+  { label: 'LinkedIn', href: 'https://linkedin.com/in/juanjbsalas', display: 'linkedin.com/in/juanjbsalas', external: true },
 ]
 
 export default function Contact() {
   return (
-    <SectionWrapper id="contact" className="bg-camo-100/30">
-      {/* Section heading */}
-      <div className="mb-12 text-center">
-        <h2 className="text-3xl sm:text-4xl font-bold text-camo-900 tracking-tight mb-3">
-          Contact
-        </h2>
-        <p className="text-camo-900/65 text-lg leading-relaxed max-w-xl mx-auto">
+    <SectionWrapper id="contact">
+      <Waypoint marker="peak" last className="pb-24">
+        <SectionLabel number="07">Contact</SectionLabel>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-camo-900/75">
           I&apos;m always looking to learn something new and meet new people. Whether
           you have an opportunity, a question, or just want to say hi, my inbox is open.
         </p>
-      </div>
-
-      <div className="flex flex-col gap-4 max-w-md mx-auto w-full">
-        {CONTACT_LINKS.map(({ icon: Icon, label, href, display, external }) => (
-          <a
-            key={label}
-            href={href}
-            target={external ? '_blank' : undefined}
-            rel={external ? 'noopener noreferrer' : undefined}
-            className="flex items-center gap-4 p-4 bg-surface rounded-xl border border-camo-100 hover:border-camo-300 hover:shadow-sm transition-all group"
-          >
-            <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-camo-100 text-camo-700 group-hover:bg-camo-700 group-hover:text-cream transition-colors flex-shrink-0">
-              <Icon size={18} aria-hidden="true" />
-            </div>
-            <div className="flex flex-col min-w-0">
-              <span className="text-sm font-semibold text-camo-900/65 uppercase tracking-wider">
-                {label}
-              </span>
-              <span className="text-base font-medium text-camo-900 truncate">{display}</span>
-            </div>
-            {external && (
-              <ExternalLink
-                size={14}
-                className="ml-auto text-camo-900/30 group-hover:text-camo-700 flex-shrink-0 transition-colors"
-                aria-hidden="true"
-              />
-            )}
-          </a>
-        ))}
-
-      </div>
+        <ul className="mt-8 flex max-w-md flex-col gap-4">
+          {CONTACT_LINKS.map(({ label, href, display, external }) => (
+            <li key={label}>
+              <a
+                href={href}
+                {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+                className="group flex items-center justify-between gap-4 rounded-lg border border-camo-500 bg-surface p-4 transition-colors hover:border-camo-900"
+              >
+                <span className="min-w-0">
+                  <span className="block font-mono text-sm uppercase tracking-[0.14em] text-camo-900/75">{label}</span>
+                  <span className="block font-medium [overflow-wrap:anywhere]">{display}</span>
+                </span>
+                {external && <ArrowUpRight size={16} aria-hidden="true" className="flex-shrink-0 text-accent" />}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Waypoint>
     </SectionWrapper>
   )
 }

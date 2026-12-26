@@ -1,4 +1,7 @@
+import SectionLabel from '@/components/SectionLabel'
 import SectionWrapper from '@/components/SectionWrapper'
+import TechList from '@/components/TechList'
+import Waypoint from '@/components/Waypoint'
 
 // Ordered roughly by how often recruiters search for each skill
 const SKILLS = [
@@ -44,14 +47,9 @@ const SKILLS = [
 export default function About() {
   return (
     <SectionWrapper id="about">
-      {/* Section heading */}
-      <h2 className="mb-12 text-3xl sm:text-4xl font-bold text-camo-900 tracking-tight">
-        About Me
-      </h2>
-
-      <div className="grid lg:grid-cols-5 gap-12 items-start">
-        {/* Text — 3 cols */}
-        <div className="lg:col-span-3 flex flex-col gap-5 text-lg text-camo-900/70 leading-relaxed">
+      <Waypoint drawOnScroll className="pb-24">
+        <SectionLabel number="06">About Me</SectionLabel>
+        <div className="mt-6 flex max-w-2xl flex-col gap-5 text-lg leading-relaxed text-camo-900/75">
           <p>
             I&apos;m Juan Salas, a Computer Science and Applied Mathematics student at{' '}
             <span className="text-camo-700 font-medium">Wofford College</span>,
@@ -73,23 +71,13 @@ export default function About() {
           </p>
         </div>
 
-        {/* Skills — 2 cols */}
-        <div className="lg:col-span-2">
-          <h3 className="text-sm font-semibold text-camo-900/65 uppercase tracking-widest mb-4">
-            Technologies &amp; Tools
-          </h3>
-          <div className="flex flex-wrap gap-2">
-            {SKILLS.map((skill) => (
-              <span
-                key={skill}
-                className="px-3 py-1.5 bg-camo-100 text-camo-700 text-base font-medium rounded-lg border border-camo-300/50 hover:border-camo-700 hover:bg-surface transition-colors cursor-default"
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
+        <h3 className="mb-3 mt-10 font-mono text-sm font-normal uppercase tracking-[0.14em] text-camo-900/75">
+          Technologies &amp; Tools
+        </h3>
+        <div className="max-w-2xl">
+          <TechList items={SKILLS} />
         </div>
-      </div>
+      </Waypoint>
     </SectionWrapper>
   )
 }

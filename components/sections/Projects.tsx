@@ -5,8 +5,8 @@ import Waypoint from '@/components/Waypoint'
 
 const INVOICEXCHANGE: Project = {
   title: 'InvoiceXchange',
-  event: 'Winthrop Hackathon',
-  award: 'Honorary Mention',
+  label: 'Winthrop Hackathon',
+  highlight: 'Honorary Mention',
   tagline: 'A multi-sided invoice factoring platform for the agricultural supply chain.',
   description:
     "Suppliers get paid within 24 hours. Manufacturers keep their payment terms. Investors earn a predictable 8% APY on asset-backed deals. Built and pitched at Winthrop University's hackathon, where it earned an honorary mention.",
@@ -21,7 +21,7 @@ const INVOICEXCHANGE: Project = {
 
 const HOTELLENS: Project = {
   title: 'HotelLens',
-  event: 'Georgia Tech Hackathon',
+  label: 'Georgia Tech Hackathon',
   description:
     "A webapp helping travelers aged 18–21 find hotels that allow check-in under 21, a surprisingly difficult problem for young adults. Built at Georgia Tech's hackathon.",
   tech: ['React', 'JavaScript', 'Tailwind CSS'],
@@ -95,7 +95,7 @@ const OTHER_PROJECTS: Project[] = [
 
 export default function Projects() {
   return (
-    <SectionWrapper id="projects" className="bg-camo-100/30">
+    <SectionWrapper id="projects">
       <Waypoint drawOnScroll className="pb-8">
         <SectionLabel number="02">Projects</SectionLabel>
         <p className="mt-3 max-w-xl text-lg text-camo-900/75">
@@ -105,7 +105,7 @@ export default function Projects() {
       <Waypoint marker="peak" drawOnScroll className="pb-12">
         <ProjectCard project={INVOICEXCHANGE} variant="featured" />
       </Waypoint>
-      <Waypoint last>
+      <Waypoint drawOnScroll className="pb-24">
         <div className="grid gap-6 md:grid-cols-2">
           <ProjectCard project={HOTELLENS} />
           <ProjectCard project={SMART_KOOZIE} />

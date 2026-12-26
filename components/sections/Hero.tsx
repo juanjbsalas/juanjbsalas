@@ -7,7 +7,7 @@ const HIGHLIGHTS = EXPERIENCE.filter(({ company }) => HIGHLIGHTED_COMPANIES.incl
 
 export default function Hero() {
   return (
-    <div className="max-w-6xl mx-auto px-6 lg:px-8 pt-24 lg:pt-28 pb-16">
+    <div className="max-w-6xl mx-auto px-6 lg:px-8 pt-24 lg:pt-28">
       <Waypoint marker="peak" className="pb-12">
         <p className="font-mono text-sm uppercase tracking-[0.14em] text-camo-900/75">Software Engineer</p>
         <h1 className="mt-4 text-[clamp(3.25rem,10.5vw,8.5rem)] font-extrabold leading-[0.9] tracking-[-0.03em]">
@@ -47,8 +47,8 @@ export default function Hero() {
           </li>
         ))}
       </ul>
-      <Waypoint last>
-        <div className="-mt-2">
+      <Waypoint drawOnScroll className="pb-24">
+        <div className="relative -top-2">
           <TextLink href="#experience">View Experience</TextLink>
         </div>
       </Waypoint>

@@ -1,22 +1,27 @@
+import { Lock } from 'lucide-react'
 import Screenshots, { type Slide } from '@/components/Screenshots'
+import TechList from '@/components/TechList'
 import TextLink from '@/components/TextLink'
 
 export interface Project {
   title: string
   description: string
-  tech: string[]
-  slides: Slide[]
+  tech?: string[]
+  slides?: Slide[]
   containSlides?: boolean
-  event?: string
-  award?: string
+  /** Small line above the title, such as the event, with an accented second part */
+  label?: string
+  highlight?: string
   tagline?: string
   githubUrl?: string
   liveUrl?: string
+  /** Shown with a lock icon when details can't be shared */
+  privateNote?: string
 }
 
 interface ProjectCardProps {
   project: Project
-  /** featured: large, on offset strata. row: screenshot beside the text. */
+  /** featured: large, on offset strata. row: screenshot beside the text, hidden on phones. */
   variant?: 'featured' | 'card' | 'row'
 }
 
@@ -29,7 +34,7 @@ const LAYOUT = {
 }
 
 export default function ProjectCard({ project, variant = 'card' }: ProjectCardProps) {
-  const { title, description, tech, slides, containSlides, event, award, tagline, githubUrl, liveUrl } = project
+  const { title, description, tech, slides, containSlides, label, highlight, tagline, githubUrl, liveUrl, privateNote } = project
   const featured = variant === 'featured'
 
   return (
@@ -42,12 +47,16 @@ export default function ProjectCard({ project, variant = 'card' }: ProjectCardPr
         </>
       )}
       <div className={`relative grid rounded-lg border border-camo-500 bg-surface ${LAYOUT[variant]}`}>
-        <Screenshots title={title} slides={slides} contain={containSlides} />
+        {slides && (
+          <div className={variant === 'row' ? 'hidden sm:block' : ''}>
+            <Screenshots title={title} slides={slides} contain={containSlides} />
+          </div>
+        )}
         <div className={`flex min-w-0 flex-col ${featured ? 'gap-5' : 'gap-3'}`}>
-          {event && (
+          {label && (
             <p className="font-mono text-sm uppercase tracking-[0.14em] text-camo-900/75">
-              {event}
-              {award && <span className="text-accent"> · {award}</span>}
+              {label}
+              {highlight && <span className="text-accent"> · {highlight}</span>}
             </p>
           )}
           <h3 className={`font-extrabold tracking-tight ${featured ? 'text-[clamp(1.5rem,7.5vw,3rem)] leading-none' : 'text-2xl'}`}>
@@ -55,11 +64,17 @@ export default function ProjectCard({ project, variant = 'card' }: ProjectCardPr
           </h3>
           {tagline && <p className="text-lg font-medium">{tagline}</p>}
           <p className="leading-relaxed text-camo-900/75">{description}</p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-1 border-t border-camo-300 pt-3 font-mono text-sm text-camo-900/75">
-            {tech.map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
-          </ul>
+          {tech && (
+            <div className="border-t border-camo-300 pt-3">
+              <TechList items={tech} />
+            </div>
+          )}
+          {privateNote && (
+            <p className="flex items-center gap-2 border-t border-camo-300 pt-3 text-sm text-camo-900/75">
+              <Lock size={14} aria-hidden="true" />
+              {privateNote}
+            </p>
+          )}
           {(githubUrl || liveUrl) && (
             <div className="flex flex-wrap gap-x-6">
               {githubUrl && <TextLink href={githubUrl}>Code</TextLink>}

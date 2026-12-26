@@ -28,7 +28,7 @@ const OTHER_EXPERIENCE: TimelineEntry[] = [
 
 export default function OtherExperience() {
   return (
-    <SectionWrapper id="other-experience" className="bg-camo-100/30">
+    <SectionWrapper id="other-experience">
       <Waypoint drawOnScroll className="pb-8">
         <SectionLabel number="05">Other Experience</SectionLabel>
       </Waypoint>
