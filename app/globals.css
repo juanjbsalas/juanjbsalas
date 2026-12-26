@@ -54,28 +54,6 @@
   }
 }
 
-@layer utilities {
-  /* Section fade-in animation triggered by JS intersection observer */
-  .section-hidden {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-
-  .section-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .section-hidden {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
-  }
-}
-
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 6px;

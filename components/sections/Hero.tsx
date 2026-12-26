@@ -11,10 +11,7 @@ export default function Hero() {
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-6 lg:px-8 pt-16">
       <div className="max-w-3xl mx-auto">
         {/* Availability badges */}
-        <div
-          className="flex flex-col items-center gap-2 mb-8 motion-safe:animate-fade-in"
-          style={{ animationFillMode: 'both' }}
-        >
+        <div className="flex flex-col items-center gap-2 mb-8">
           {/* Open badge */}
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-green-300 bg-green-50 text-sm font-medium text-green-700 dark:border-green-800 dark:bg-green-950/50 dark:text-green-300">
             <span className="w-2 h-2 rounded-full bg-green-500 motion-safe:animate-pulse" aria-hidden="true" />
@@ -28,18 +25,12 @@ export default function Hero() {
         </div>
 
         {/* Name */}
-        <h1
-          className="text-5xl sm:text-6xl lg:text-7xl font-bold text-camo-900 tracking-tight leading-none mb-5 motion-safe:animate-fade-up"
-          style={{ animationFillMode: 'both', animationDelay: '100ms' }}
-        >
+        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-camo-900 tracking-tight leading-none mb-5">
           Juan Salas
         </h1>
 
         {/* Subtitle */}
-        <p
-          className="flex items-center justify-center gap-2 flex-wrap text-xl sm:text-2xl text-camo-900/65 font-medium mb-4 motion-safe:animate-fade-up"
-          style={{ animationFillMode: 'both', animationDelay: '200ms' }}
-        >
+        <p className="flex items-center justify-center gap-2 flex-wrap text-xl sm:text-2xl text-camo-900/65 font-medium mb-4">
           CS &amp; Applied Math ·&nbsp;
           <span className="inline-flex items-center gap-1.5">
             <Image
@@ -54,10 +45,7 @@ export default function Hero() {
         </p>
 
         {/* CTA Buttons */}
-        <div
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 motion-safe:animate-fade-up"
-          style={{ animationFillMode: 'both', animationDelay: '400ms' }}
-        >
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <button
             onClick={() => scrollTo('experience')}
             className="w-full sm:w-auto px-7 py-3 bg-camo-700 text-cream font-medium rounded-lg hover:bg-camo-900 transition-colors text-base"
@@ -75,8 +63,7 @@ export default function Hero() {
 
       {/* Scroll indicator */}
       <div
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 motion-safe:animate-fade-in"
-        style={{ animationFillMode: 'both', animationDelay: '700ms' }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1"
         aria-hidden="true"
       >
         <span className="text-sm text-camo-900/65 tracking-widest uppercase">Scroll</span>

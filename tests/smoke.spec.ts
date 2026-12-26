@@ -35,15 +35,13 @@ for (const colorScheme of ['light', 'dark'] as const) {
         const response = await page.goto(path, { waitUntil: 'networkidle' })
         expect(response?.status()).toBe(status)
 
-        // Sections stay at opacity 0 until scrolled into view (SectionWrapper)
+        // Scroll through so lazy images load and any failed request is caught
         const height = await page.evaluate(() => document.body.scrollHeight)
         for (let y = 0; y < height; y += 400) {
           await page.evaluate((top) => window.scrollTo(0, top), y)
           await page.waitForTimeout(100)
         }
         await page.waitForTimeout(800)
-        // axe skips invisible content, so a section that never faded in would pass unchecked
-        await expect(page.locator('.section-hidden:not(.section-visible)')).toHaveCount(0)
 
         expect(errors).toEqual([])
         expect(failedRequests).toEqual([])
@@ -68,3 +66,20 @@ for (const colorScheme of ['light', 'dark'] as const) {
     }
   })
 }
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  // axe skips invisible content, so this also guards the checks above
+  test('all sections are visible without scrolling', async ({ page }) => {
+    await page.goto('/')
+    const content = page.locator('main section, main :is(h1, h2, h3)')
+    expect(await content.count()).toBeGreaterThan(SECTION_IDS.length)
+    const hidden = await content.evaluateAll((elements) =>
+      elements
+        .filter((el) => !el.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+        .map((el) => el.id || el.textContent)
+    )
+    expect(hidden).toEqual([])
+  })
+})
