@@ -12,8 +12,8 @@ const INVOICEXCHANGE: Project = {
     "Suppliers get paid within 24 hours. Manufacturers keep their payment terms. Investors earn a predictable 8% APY on asset-backed deals. Built and pitched at Winthrop University's hackathon, where it earned an honorary mention.",
   tech: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind CSS'],
   slides: [
-    { src: '/images/invoicexchange/img1.png', alt: 'InvoiceXchange screenshot 1' },
-    { src: '/images/invoicexchange/img2.png', alt: 'InvoiceXchange screenshot 2' },
+    { src: '/images/invoicexchange/img1.webp', alt: 'InvoiceXchange screenshot 1' },
+    { src: '/images/invoicexchange/img2.webp', alt: 'InvoiceXchange screenshot 2' },
   ],
   githubUrl: 'https://github.com/juanjbsalas/invoice-exchange',
   liveUrl: 'https://invoice-exchange.vercel.app',
@@ -25,7 +25,7 @@ const HOTELLENS: Project = {
   description:
     "A webapp helping travelers aged 18–21 find hotels that allow check-in under 21, a surprisingly difficult problem for young adults. Built at Georgia Tech's hackathon.",
   tech: ['React', 'JavaScript', 'Tailwind CSS'],
-  slides: [{ src: '/images/hotellens.jpg', alt: 'HotelLens project screenshot' }],
+  slides: [{ src: '/images/hotellens.webp', alt: 'HotelLens project screenshot' }],
   githubUrl: 'https://github.com/juanjbsalas/hotelLens',
 }
 
@@ -37,28 +37,28 @@ const SMART_KOOZIE: Project = {
   containSlides: true, // mostly diagrams, which lose their labels when cropped
   slides: [
     {
-      src: '/images/smartkoozie/anatomy.png',
+      src: '/images/smartkoozie/anatomy.webp',
       alt: 'Smart Koozie 3D model labeling the can holder, cooler slot, PCB mount, magnetic fasteners and battery compartment',
     },
     {
-      src: '/images/smartkoozie/flow.png',
+      src: '/images/smartkoozie/flow.webp',
       alt: "Flowchart of the Smart Koozie app: connect over Bluetooth, turn the cooler on until the drink is cool enough, then power off when it's finished",
     },
     {
-      src: '/images/smartkoozie/overview.png',
+      src: '/images/smartkoozie/overview.webp',
       alt: 'System diagram: the phone app talks over Bluetooth to an Arduino, which reads an IR thermometer and switches a thermoelectric cooler through a MOSFET',
     },
     {
-      src: '/images/smartkoozie/prototype.png',
+      src: '/images/smartkoozie/prototype.webp',
       alt: 'Smart Koozie circuit board layout with the MOSFET and the battery, cooler and temperature sensor connectors',
     },
     {
-      src: '/images/smartkoozie/smartkoozieapp.png',
+      src: '/images/smartkoozie/smartkoozieapp.webp',
       alt: 'Smart Koozie phone app showing a current temperature of 52.4°F and an on/off switch',
     },
     {
       src: '/images/smartkoozie/2.mp4',
-      poster: '/images/smartkoozie/poster.png',
+      poster: '/images/smartkoozie/poster.webp',
       alt: 'Video of the Smart Koozie skeleton',
     },
   ],
@@ -70,7 +70,7 @@ const OTHER_PROJECTS: Project[] = [
     description:
       'A travel planning website for exploring destinations and organizing trip itineraries. Features destination browsing, trip scheduling, and a clean, map-friendly UI.',
     tech: ['HTML', 'Tailwind CSS', 'JavaScript'],
-    slides: [{ src: '/images/planora.jpg', alt: 'Planora project screenshot' }],
+    slides: [{ src: '/images/planora.webp', alt: 'Planora project screenshot' }],
     githubUrl: 'https://github.com/juanjbsalas/Planora',
     liveUrl: 'https://planora-fawn.vercel.app',
   },
@@ -79,7 +79,7 @@ const OTHER_PROJECTS: Project[] = [
     description:
       "A web scraper that monitors Wofford College's registration system and sends email notifications when a seat opens in a closed class section, saving students hours of manual checking.",
     tech: ['Python', 'Selenium', 'Flask', 'smtplib'],
-    slides: [{ src: '/images/OpenSeat.png', alt: 'Open Seat project screenshot' }],
+    slides: [{ src: '/images/OpenSeat.webp', alt: 'Open Seat project screenshot' }],
     githubUrl: 'https://github.com/juanjbsalas/Open-Seat',
   },
   {
@@ -87,7 +87,7 @@ const OTHER_PROJECTS: Project[] = [
     description:
       'A webapp that uses the OMDB API to fetch movie data, displaying ratings, cast, plot, and other info for any film. It makes it easy to look up what you want to watch.',
     tech: ['React', 'JavaScript', 'OMDB API', 'CSS'],
-    slides: [{ src: '/images/cinescope.png', alt: 'CineScope project screenshot' }],
+    slides: [{ src: '/images/cinescope.webp', alt: 'CineScope project screenshot' }],
     githubUrl: 'https://github.com/juanjbsalas/CineScope',
     liveUrl: 'https://cine-scope-two.vercel.app',
   },
