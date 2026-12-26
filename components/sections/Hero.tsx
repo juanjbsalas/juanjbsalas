@@ -8,13 +8,13 @@ export default function Hero() {
   return (
     <div className="max-w-6xl mx-auto px-6 lg:px-8 pt-24 lg:pt-28">
       <Waypoint marker="peak" className="pb-12">
-        <p className="font-mono text-sm uppercase tracking-[0.14em] text-camo-900/75">
+        <p className="font-mono text-lg/5 font-medium uppercase tracking-[0.1em] sm:text-xl/5">
           <RotatingTitle />
         </p>
         <h1 className="mt-4 text-[clamp(3.25rem,10.5vw,8.5rem)] font-extrabold leading-[0.9] tracking-[-0.03em]">
           Juan Salas
         </h1>
-        <p className="mt-5 text-xl sm:text-2xl font-medium">
+        <p className="mt-5 text-lg text-camo-900/75 sm:text-xl">
           Computer Science &amp; Applied Mathematics
           <span aria-hidden="true" className="hidden lg:inline"> · </span>
           <span className="block lg:inline">Wofford College</span>
