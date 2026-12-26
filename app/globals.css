@@ -84,6 +84,23 @@
   }
 }
 
+/* Each trail segment draws itself from its waypoint down to the next one (Waypoint.tsx) */
+@media (prefers-reduced-motion: no-preference) {
+  .trail {
+    animation: trail-draw 700ms ease-out both;
+  }
+  @supports (animation-timeline: view()) {
+    .trail-scroll {
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+}
+@keyframes trail-draw {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+
 /* Theme change: the new theme spreads in a circle from the toggle (ThemeToggle.tsx) */
 ::view-transition-old(root),
 ::view-transition-new(root) {
