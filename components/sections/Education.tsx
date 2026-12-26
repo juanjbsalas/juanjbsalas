@@ -18,7 +18,7 @@ export default function Education() {
   return (
     <SectionWrapper id="education">
       <Waypoint drawOnScroll className="pb-8">
-        <SectionLabel number="03">Education</SectionLabel>
+        <SectionLabel number="04">Education</SectionLabel>
       </Waypoint>
       <Timeline items={EDUCATION} />
     </SectionWrapper>

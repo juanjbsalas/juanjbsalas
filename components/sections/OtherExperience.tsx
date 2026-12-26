@@ -30,7 +30,7 @@ export default function OtherExperience() {
   return (
     <SectionWrapper id="other-experience" className="bg-camo-100/30">
       <Waypoint drawOnScroll className="pb-8">
-        <SectionLabel number="04">Other Experience</SectionLabel>
+        <SectionLabel number="05">Other Experience</SectionLabel>
       </Waypoint>
       <Timeline items={OTHER_EXPERIENCE} />
     </SectionWrapper>
