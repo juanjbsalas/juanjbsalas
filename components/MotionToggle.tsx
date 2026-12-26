@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { Pause, Play } from 'lucide-react'
 
-/** Pauses the drifting background. ContourField reads the flag on <html> each frame. */
+/** Pauses the drifting background and ends the hero title's lap. ContourField and RotatingTitle read the flag on <html>. */
 export default function MotionToggle() {
   const [paused, setPaused] = useState(false)
 
@@ -12,7 +12,7 @@ export default function MotionToggle() {
     setPaused(!paused)
   }
 
-  const label = paused ? 'Play background motion' : 'Pause background motion'
+  const label = paused ? 'Play animations' : 'Pause animations'
   return (
     // Hidden under reduced motion because nothing is moving
     <button

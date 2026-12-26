@@ -1,3 +1,4 @@
+import RotatingTitle from '@/components/RotatingTitle'
 import TextLink from '@/components/TextLink'
 import Waypoint from '@/components/Waypoint'
 
@@ -7,7 +8,9 @@ export default function Hero() {
   return (
     <div className="max-w-6xl mx-auto px-6 lg:px-8 pt-24 lg:pt-28">
       <Waypoint marker="peak" className="pb-12">
-        <p className="font-mono text-sm uppercase tracking-[0.14em] text-camo-900/75">Software Engineer</p>
+        <p className="font-mono text-sm uppercase tracking-[0.14em] text-camo-900/75">
+          <RotatingTitle />
+        </p>
         <h1 className="mt-4 text-[clamp(3.25rem,10.5vw,8.5rem)] font-extrabold leading-[0.9] tracking-[-0.03em]">
           Juan Salas
         </h1>
