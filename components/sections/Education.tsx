@@ -7,6 +7,7 @@ const EDUCATION: TimelineEntry[] = [
   {
     role: 'BS Computer Science & Applied Mathematics',
     company: 'Wofford College',
+    logo: '/images/logos/wofford.webp',
     dates: '2023-2027',
     bullets: [
       'Relevant courses: Data Structures & Algorithms, Algorithm Design & Analysis, Embedded Systems, Computer Architecture, Operating Systems, Theory of Computation, Applied AI, Complex Analysis, Modern Physics.',
