@@ -101,6 +101,22 @@
   to { clip-path: inset(0); }
 }
 
+/* The car on the trail, and the logo that lights up when it arrives (TrailRider.tsx) */
+html[data-camo-paused='true'] .trail-rider {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-camo-paused='true']) [data-arrived='true'] {
+    animation: logo-arrive 900ms ease-in-out;
+  }
+}
+@keyframes logo-arrive {
+  50% {
+    background-color: rgb(var(--accent));
+    transform: scale(1.15);
+  }
+}
+
 /* Highlighter stroke over the lower half of a quoted phrase, drawn as it scrolls into view (Recommendations.tsx) */
 .quote mark {
   background: linear-gradient(transparent 50%, rgb(var(--accent) / 0.2) 50%) no-repeat;

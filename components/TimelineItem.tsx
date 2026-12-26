@@ -12,6 +12,7 @@ export default function TimelineItem({ role, company, logo, dates, bullets, ends
       <div className="flex max-w-2xl gap-3 sm:gap-4">
         <span
           aria-hidden="true"
+          data-company={company}
           className="h-8 w-8 flex-shrink-0 bg-camo-500 sm:h-10 sm:w-10 [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]"
           style={{ maskImage: `url(${logo})` }}
         />

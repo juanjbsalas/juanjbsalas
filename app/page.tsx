@@ -1,5 +1,6 @@
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import TrailRider from '@/components/TrailRider'
 import Hero from '@/components/sections/Hero'
 import Experience from '@/components/sections/Experience'
 import Recommendations from '@/components/sections/Recommendations'
@@ -20,7 +21,9 @@ export default function Home() {
         Skip to main content
       </a>
       <Navbar />
-      <main id="main">
+      <main id="main" className="relative">
+        <TrailRider />
+
         {/* Home */}
         <section id="home">
           <Hero />
