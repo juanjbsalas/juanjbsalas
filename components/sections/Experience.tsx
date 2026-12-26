@@ -3,7 +3,7 @@ import SectionWrapper from '@/components/SectionWrapper'
 import Timeline, { type TimelineEntry } from '@/components/Timeline'
 import Waypoint from '@/components/Waypoint'
 
-export const EXPERIENCE: TimelineEntry[] = [
+const EXPERIENCE: TimelineEntry[] = [
   {
     role: 'Software Engineer Intern',
     company: 'BMW Group',

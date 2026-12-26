@@ -1,9 +1,7 @@
 import TextLink from '@/components/TextLink'
 import Waypoint from '@/components/Waypoint'
-import { EXPERIENCE } from '@/components/sections/Experience'
 
-const HIGHLIGHTED_COMPANIES = ['BMW Group', 'American Express', 'Red Ventures']
-const HIGHLIGHTS = EXPERIENCE.filter(({ company }) => HIGHLIGHTED_COMPANIES.includes(company))
+const EMPLOYERS = ['BMW Group', 'American Express', 'Red Ventures']
 
 export default function Hero() {
   return (
@@ -32,25 +30,16 @@ export default function Hero() {
         </div>
       </Waypoint>
 
-      <ul>
-        {HIGHLIGHTS.map(({ company, role, dates }) => (
-          <li key={company}>
-            <Waypoint className="pb-6">
-              <div className="flex max-w-2xl flex-col gap-x-6 md:flex-row md:items-baseline md:justify-between">
-                <p>
-                  <span className="font-display text-xl font-bold">{company}</span>
-                  <span className="block text-camo-900/75 md:ml-3 md:inline">{role}</span>
-                </p>
-                <p className="whitespace-nowrap font-mono text-sm text-camo-900/75">{dates}</p>
-              </div>
-            </Waypoint>
-          </li>
-        ))}
-      </ul>
       <Waypoint drawOnScroll className="pb-24">
-        <div className="relative -top-2">
-          <TextLink href="#experience">View Experience</TextLink>
-        </div>
+        <ul className="flex flex-col gap-x-2.5 sm:flex-row font-display text-xl font-bold">
+          {EMPLOYERS.map((employer, i) => (
+            <li key={employer}>
+              {employer}
+              {i < EMPLOYERS.length - 1 && <span aria-hidden="true" className="ml-2.5 hidden text-accent sm:inline">·</span>}
+            </li>
+          ))}
+        </ul>
+        <TextLink href="#experience">View Experience</TextLink>
       </Waypoint>
     </div>
   )
