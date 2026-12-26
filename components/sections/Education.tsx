@@ -1,12 +1,13 @@
+import SectionLabel from '@/components/SectionLabel'
 import SectionWrapper from '@/components/SectionWrapper'
 import Timeline, { type TimelineEntry } from '@/components/Timeline'
+import Waypoint from '@/components/Waypoint'
 
 const EDUCATION: TimelineEntry[] = [
   {
     role: 'BS Computer Science & Applied Mathematics',
     company: 'Wofford College',
     dates: '2023-2027',
-    logo: '/images/wofford-terrier.png',
     bullets: [
       'Relevant courses: Data Structures & Algorithms, Algorithm Design & Analysis, Embedded Systems, Computer Architecture, Operating Systems, Theory of Computation, Applied AI, Complex Analysis, Modern Physics.',
     ],
@@ -16,9 +17,9 @@ const EDUCATION: TimelineEntry[] = [
 export default function Education() {
   return (
     <SectionWrapper id="education">
-      <h2 className="mb-12 text-3xl sm:text-4xl font-bold text-camo-900 tracking-tight">
-        Education
-      </h2>
+      <Waypoint drawOnScroll className="pb-8">
+        <SectionLabel number="03">Education</SectionLabel>
+      </Waypoint>
       <Timeline items={EDUCATION} />
     </SectionWrapper>
   )

@@ -7,8 +7,8 @@ interface SectionWrapperProps {
 /** Section with consistent vertical padding and a centered max width. */
 export default function SectionWrapper({ id, className = '', children }: SectionWrapperProps) {
   return (
-    <section id={id} className={`py-24 px-6 lg:px-8 ${className}`}>
-      <div className="max-w-6xl mx-auto">{children}</div>
+    <section id={id} className={`py-24 ${className}`}>
+      <div className="max-w-6xl mx-auto px-6 lg:px-8">{children}</div>
     </section>
   )
 }
