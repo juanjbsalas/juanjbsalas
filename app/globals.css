@@ -105,3 +105,17 @@
     mask-composite: intersect;
   }
 }
+
+/* Theme change: the new theme spreads in a circle from the toggle (ThemeToggle.tsx) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: theme-ring 700ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes theme-ring {
+  from { clip-path: circle(0 at var(--ring-x) var(--ring-y)); }
+  to { clip-path: circle(150vmax at var(--ring-x) var(--ring-y)); }
+}

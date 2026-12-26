@@ -20,7 +20,7 @@ export default function ContourField() {
     if (!canvas || !ctx) return
 
     const noise = createNoise2D(7)
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const pointer = { x: 0, y: 0, amp: 0, movedAt: -Infinity }
     let width = 0
     let height = 0
@@ -57,7 +57,7 @@ export default function ContourField() {
     const draw = () => {
       const stride = cols + 1
       const scale = 1 / Math.max(430, width * 0.36) // feature size grows with the viewport
-      const scroll = reduceMotion ? 0 : window.scrollY * 0.3
+      const scroll = reduceMotion.matches ? 0 : window.scrollY * 0.3
       // A fixed summit to the right of the hero text gives the field a focal point
       const summitX = width * 0.78
       const summitY = height * 0.4 - scroll
@@ -125,7 +125,8 @@ export default function ContourField() {
 
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame)
-      if (now - last < FRAME_MS || document.hidden) return
+      // Reduced motion keeps one static drawing, redrawn only on resize and theme change
+      if (now - last < FRAME_MS || document.hidden || reduceMotion.matches) return
       const paused = document.documentElement.dataset.camoPaused === 'true'
       const elapsed = Math.min(now - last, 100) / 1000
       last = now
@@ -158,15 +159,14 @@ export default function ContourField() {
     const themeObserver = new MutationObserver(onTheme)
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
 
-    // Reduced motion keeps the single static drawing above; it only redraws on resize and theme change
-    if (!reduceMotion) {
-      window.addEventListener('pointermove', onPointerMove, { passive: true })
-      raf = requestAnimationFrame(frame)
-    }
+    reduceMotion.addEventListener('change', draw)
+    window.addEventListener('pointermove', onPointerMove, { passive: true })
+    raf = requestAnimationFrame(frame)
     return () => {
       cancelAnimationFrame(raf)
       resizeObserver.disconnect()
       themeObserver.disconnect()
+      reduceMotion.removeEventListener('change', draw)
       window.removeEventListener('pointermove', onPointerMove)
     }
   }, [])

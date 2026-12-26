@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { Menu, X } from 'lucide-react'
+import MotionToggle from '@/components/MotionToggle'
 import ThemeToggle from '@/components/ThemeToggle'
 
 const NAV_LINKS = [
@@ -74,44 +75,45 @@ export default function Navbar() {
             JS
           </button>
 
-          {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-8">
-            {NAV_LINKS.map(({ label, href }) => {
-              const sectionId = href.replace('#', '')
-              const isActive = activeSection === sectionId
-              return (
-                <button
-                  key={href}
-                  onClick={() => handleNavClick(href)}
-                  className={`text-base font-medium transition-colors relative pb-0.5 ${
-                    isActive
-                      ? 'text-camo-700'
-                      : 'text-camo-900/70 hover:text-camo-700'
-                  }`}
-                  aria-current={isActive ? 'page' : undefined}
-                >
-                  {label}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-camo-700 rounded-full" />
-                  )}
-                </button>
-              )
-            })}
+          <div className="flex items-center gap-8">
+            {/* Desktop links */}
+            <div className="hidden md:flex items-center gap-8">
+              {NAV_LINKS.map(({ label, href }) => {
+                const sectionId = href.replace('#', '')
+                const isActive = activeSection === sectionId
+                return (
+                  <button
+                    key={href}
+                    onClick={() => handleNavClick(href)}
+                    className={`text-base font-medium transition-colors relative pb-0.5 ${
+                      isActive
+                        ? 'text-camo-700'
+                        : 'text-camo-900/70 hover:text-camo-700'
+                    }`}
+                    aria-current={isActive ? 'page' : undefined}
+                  >
+                    {label}
+                    {isActive && (
+                      <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-camo-700 rounded-full" />
+                    )}
+                  </button>
+                )
+              })}
+            </div>
 
-            <ThemeToggle />
-          </div>
-
-          {/* Mobile theme toggle + hamburger */}
-          <div className="md:hidden flex items-center gap-1">
-            <ThemeToggle />
-            <button
-              className="p-2 text-camo-900 hover:text-camo-700 transition-colors"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              aria-expanded={menuOpen}
-            >
-              {menuOpen ? <X size={22} /> : <Menu size={22} />}
-            </button>
+            {/* Motion and theme controls, plus the hamburger on mobile */}
+            <div className="flex items-center gap-1">
+              <MotionToggle />
+              <ThemeToggle />
+              <button
+                className="md:hidden p-2 text-camo-900 hover:text-camo-700 transition-colors"
+                onClick={() => setMenuOpen(!menuOpen)}
+                aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={menuOpen}
+              >
+                {menuOpen ? <X size={22} /> : <Menu size={22} />}
+              </button>
+            </div>
           </div>
         </div>
       </div>
