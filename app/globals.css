@@ -91,7 +91,17 @@
   background: rgb(var(--camo-700));
 }
 
-/* Camo background shapes are dark PNGs; flip them so they stay visible on the dark theme */
-.dark .camo-shape {
-  filter: invert(1);
+/* Fade the contour lines behind text. 0.2 is the most that keeps text crossing a line at 4.5:1. */
+.contour-mask {
+  mask-image: linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.2));
+}
+@media (min-width: 1024px) {
+  .contour-mask {
+    /* Right edge of the text column: page margin (max-w-6xl), padding, trail indent, max-w-2xl */
+    --text-edge: calc(max(0px, 50vw - 36rem) + 47.5rem);
+    mask-image:
+      linear-gradient(90deg, rgb(0 0 0 / 0.2) var(--text-edge), #000 calc(var(--text-edge) + 12rem)),
+      linear-gradient(rgb(0 0 0 / 0.2) 4rem, #000 8rem); /* the navbar is transparent at the top */
+    mask-composite: intersect;
+  }
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Bricolage_Grotesque, IBM_Plex_Mono, Inter } from 'next/font/google'
 import './globals.css'
-import CamoBackground from '@/components/CamoBackground'
+import ContourField from '@/components/camo/ContourField'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -80,7 +80,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-cream">
-        <CamoBackground />
+        <ContourField />
         {children}
       </body>
     </html>
