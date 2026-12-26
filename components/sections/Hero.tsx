@@ -1,12 +1,9 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import TextLink from '@/components/TextLink'
 import Waypoint from '@/components/Waypoint'
 import { EXPERIENCE } from '@/components/sections/Experience'
 
 const HIGHLIGHTED_COMPANIES = ['BMW Group', 'American Express', 'Red Ventures']
 const HIGHLIGHTS = EXPERIENCE.filter(({ company }) => HIGHLIGHTED_COMPANIES.includes(company))
-
-const TEXT_LINK =
-  'inline-flex items-center gap-1 py-2 font-mono text-sm uppercase tracking-[0.14em] text-accent underline underline-offset-4 hover:decoration-2'
 
 export default function Hero() {
   return (
@@ -29,14 +26,8 @@ export default function Hero() {
             Contact Me
           </a>
           <div className="flex gap-6">
-            <a href="https://github.com/juanjbsalas" target="_blank" rel="noopener noreferrer" className={TEXT_LINK}>
-              GitHub
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-            <a href="https://linkedin.com/in/juanjbsalas" target="_blank" rel="noopener noreferrer" className={TEXT_LINK}>
-              LinkedIn
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
+            <TextLink href="https://github.com/juanjbsalas">GitHub</TextLink>
+            <TextLink href="https://linkedin.com/in/juanjbsalas">LinkedIn</TextLink>
           </div>
         </div>
       </Waypoint>
@@ -57,10 +48,9 @@ export default function Hero() {
         ))}
       </ul>
       <Waypoint last>
-        <a href="#experience" className={`${TEXT_LINK} -mt-2`}>
-          View Experience
-          <ArrowDown size={14} aria-hidden="true" />
-        </a>
+        <div className="-mt-2">
+          <TextLink href="#experience">View Experience</TextLink>
+        </div>
       </Waypoint>
     </div>
   )
