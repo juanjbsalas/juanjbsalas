@@ -11,7 +11,11 @@ export default function Hero() {
         <h1 className="mt-4 text-[clamp(3.25rem,10.5vw,8.5rem)] font-extrabold leading-[0.9] tracking-[-0.03em]">
           Juan Salas
         </h1>
-        <p className="mt-5 text-xl sm:text-2xl font-medium">CS &amp; Applied Math · Wofford College</p>
+        <p className="mt-5 text-xl sm:text-2xl font-medium">
+          Computer Science &amp; Applied Mathematics
+          <span aria-hidden="true" className="hidden lg:inline"> · </span>
+          <span className="block lg:inline">Wofford College</span>
+        </p>
         <p className="mt-3 flex items-start gap-2.5 text-camo-900/75">
           <span className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-accent" aria-hidden="true" />
           Open for Spring 2027, Summer 2027, and Fall 2027 opportunities

@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://juansalas.dev'),
   title: 'Juan Salas | Software Engineer',
   description:
-    'CS & Applied Math student at Wofford College. Building full-stack web apps and software tools. Open to software engineering internships.',
+    'Computer Science & Applied Mathematics student at Wofford College. Building full-stack web apps and software tools. Open to software engineering internships.',
   keywords: [
     'Juan Salas',
     'software engineer',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Juan Salas | Software Engineer',
     description:
-      'CS & Applied Math student at Wofford College. Building full-stack web apps and software tools.',
+      'Computer Science & Applied Mathematics student at Wofford College. Building full-stack web apps and software tools.',
     url: 'https://juansalas.dev',
     siteName: 'Juan Salas Portfolio',
     // Preview image comes from app/opengraph-image.png
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Juan Salas | Software Engineer',
     description:
-      'CS & Applied Math student at Wofford College. Building full-stack web apps and software tools.',
+      'Computer Science & Applied Mathematics student at Wofford College. Building full-stack web apps and software tools.',
   },
   robots: {
     index: true,
