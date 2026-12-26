@@ -6,9 +6,9 @@ Improvements still to do on juansalas.dev, most important first.
 
 - [x] **Confirm the BMW and American Express numbers are OK to publish.** The Experience section now lists $150K+ projected savings (BMW) and $1.5M saved on the Devin AI contract (Amex). Some companies don't allow internal figures on public sites. If unsure, swap them for the result without the dollar amount.
 - [ ] **Enforce HTTPS.** In the GitHub repo, go to Settings → Pages and tick *Enforce HTTPS* once the certificate is issued.
-- [ ] **Test the link preview.** Paste `https://juansalas.dev` into [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) and check that the camo preview image shows.
+- [ ] **Test the link preview.** Paste `https://juansalas.dev` into [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) and check that the preview image shows.
 - [ ] **Check the Planora card.** It now links to the Planora repo and https://planora-fawn.vercel.app (it used to point to Global Voyage). Make sure the description and tech tags (HTML, Tailwind CSS, JavaScript) match that version.
-- [ ] **Add a Smart Koozie repo link** if the code is public. Add a `<ProjectLinks githubUrl="..." />` to `SmartKoozieCard` in `components/sections/Projects.tsx`.
+- [ ] **Add a Smart Koozie repo link** if the code is public. Add a `githubUrl` to the Smart Koozie project in `components/sections/Projects.tsx`.
 - [ ] **Update the local git remote** (optional, it works through a redirect today):
   `git remote set-url origin https://github.com/juanjbsalas/juanjbsalas.git`
 
