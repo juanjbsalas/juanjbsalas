@@ -13,7 +13,7 @@ export default function Contact() {
   return (
     <SectionWrapper id="contact">
       <Waypoint marker="peak" last className="pb-24">
-        <SectionLabel number="07">Contact</SectionLabel>
+        <SectionLabel number="08">Contact</SectionLabel>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-camo-900/75">
           I&apos;m always looking to learn something new and meet new people. Whether
           you have an opportunity, a question, or just want to say hi, my inbox is open.

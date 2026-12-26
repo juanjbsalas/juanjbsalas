@@ -48,7 +48,7 @@ export default function About() {
   return (
     <SectionWrapper id="about">
       <Waypoint drawOnScroll className="pb-24">
-        <SectionLabel number="06">About Me</SectionLabel>
+        <SectionLabel number="07">About Me</SectionLabel>
         <div className="mt-6 flex max-w-2xl flex-col gap-5 text-lg leading-relaxed text-camo-900/75">
           <p>
             I&apos;m Juan Salas, a Computer Science and Applied Mathematics student at{' '}

@@ -97,7 +97,7 @@ export default function Projects() {
   return (
     <SectionWrapper id="projects">
       <Waypoint drawOnScroll className="pb-8">
-        <SectionLabel number="02">Projects</SectionLabel>
+        <SectionLabel number="03">Projects</SectionLabel>
         <p className="mt-3 max-w-xl text-lg text-camo-900/75">
           A selection of projects across web development and embedded systems.
         </p>

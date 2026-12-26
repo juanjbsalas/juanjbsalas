@@ -2,6 +2,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import Hero from '@/components/sections/Hero'
 import Experience from '@/components/sections/Experience'
+import Recommendations from '@/components/sections/Recommendations'
 import Projects from '@/components/sections/Projects'
 import CurrentlyBuilding from '@/components/sections/CurrentlyBuilding'
 import Education from '@/components/sections/Education'
@@ -27,6 +28,9 @@ export default function Home() {
 
         {/* Experience */}
         <Experience />
+
+        {/* Recommendations */}
+        <Recommendations />
 
         {/* Projects */}
         <Projects />

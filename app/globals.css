@@ -101,6 +101,31 @@
   to { clip-path: inset(0); }
 }
 
+/* Highlighter stroke over the lower half of a quoted phrase, drawn as it scrolls into view (Recommendations.tsx) */
+.quote mark {
+  background: linear-gradient(transparent 50%, rgb(var(--accent) / 0.2) 50%) no-repeat;
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Timed by the paragraph, because Chrome misplaces an inline element's own timeline */
+    .quote {
+      view-timeline: --quote;
+    }
+    .quote mark {
+      animation: quote-mark-draw linear both;
+      animation-timeline: --quote;
+      animation-range: entry 100% cover 50%;
+    }
+  }
+}
+@keyframes quote-mark-draw {
+  from { background-size: 0 100%; }
+  to { background-size: 100% 100%; }
+}
+
 /* Theme change: the new theme spreads in a circle from the toggle (ThemeToggle.tsx) */
 ::view-transition-old(root),
 ::view-transition-new(root) {

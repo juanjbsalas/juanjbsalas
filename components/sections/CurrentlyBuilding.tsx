@@ -26,7 +26,7 @@ export default function CurrentlyBuilding() {
   return (
     <SectionWrapper id="building">
       <Waypoint drawOnScroll className="pb-8">
-        <SectionLabel number="03">Currently Building</SectionLabel>
+        <SectionLabel number="04">Currently Building</SectionLabel>
       </Waypoint>
       <Waypoint drawOnScroll className="pb-24">
         <div className="grid gap-6 md:grid-cols-2">
