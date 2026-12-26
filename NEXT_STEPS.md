@@ -19,7 +19,7 @@ Improvements still to do on juansalas.dev, most important first.
 
 ## Engineering polish
 
-- [ ] **Get mobile Lighthouse performance to 90+.** Audit of the live site on 2026-12-24: mobile performance 64–85 (median 82), desktop 97–99, accessibility 98, best practices and SEO 100. The largest content takes 4.3–4.8 s to appear on mobile. Re-run after the next two items.
+- [x] **Get mobile Lighthouse performance to 90+.** Audit of the live site on 2026-12-24: mobile performance 64–85 (median 82), desktop 97–99, accessibility 98, best practices and SEO 100. The largest content takes 4.3–4.8 s to appear on mobile. Re-run after the next two items.
 - [x] **Resize and compress images** in `public/images/` (Lighthouse estimates 1.7 MB saved on mobile, 4.3 MB on desktop): `invoicexchange/img1.png` (1.8 MB), `smartkoozie/poster.png` (570 KB), `montes-electic-logo.png` (500 KB), and the Winthrop, Georgia Tech, American Express and Wofford logos (150–250 KB each, shown as small icons).
 - [x] **Shrink the camo background images** in `public/images/camo/`. On mobile, the slowest large element to appear is one of these shapes.
 - [x] **Fix the skipped heading level.** Make "Currently Building" in `components/sections/CurrentlyBuilding.tsx` an `h2`, so the project names under it don't jump from `h1` to `h3`.
