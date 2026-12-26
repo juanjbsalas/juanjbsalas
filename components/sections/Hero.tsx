@@ -1,74 +1,67 @@
-'use client'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import Waypoint from '@/components/Waypoint'
+import { EXPERIENCE } from '@/components/sections/Experience'
 
-import Image from 'next/image'
+const HIGHLIGHTED_COMPANIES = ['BMW Group', 'American Express', 'Red Ventures']
+const HIGHLIGHTS = EXPERIENCE.filter(({ company }) => HIGHLIGHTED_COMPANIES.includes(company))
 
-const scrollTo = (id: string) => {
-  document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-}
+const TEXT_LINK =
+  'inline-flex items-center gap-1 py-2 font-mono text-sm uppercase tracking-[0.14em] text-accent underline underline-offset-4 hover:decoration-2'
 
 export default function Hero() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center text-center px-6 lg:px-8 pt-16">
-      <div className="max-w-3xl mx-auto">
-        {/* Availability badges */}
-        <div className="flex flex-col items-center gap-2 mb-8">
-          {/* Open badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-green-300 bg-green-50 text-sm font-medium text-green-700 dark:border-green-800 dark:bg-green-950/50 dark:text-green-300">
-            <span className="w-2 h-2 rounded-full bg-green-500 motion-safe:animate-pulse" aria-hidden="true" />
-            Open for Spring 2027, Summer 2027, and Fall 2027 opportunities
-          </div>
-          {/* Closed badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-red-300 bg-red-50 text-sm font-medium text-red-700 dark:border-red-800 dark:bg-red-950/50 dark:text-red-300">
-            <span className="w-2 h-2 rounded-full bg-red-500" aria-hidden="true" />
-            Closed for Fall 2026 internships/co-ops
-          </div>
-        </div>
-
-        {/* Name */}
-        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-camo-900 tracking-tight leading-none mb-5">
+    <div className="max-w-6xl mx-auto px-6 lg:px-8 pt-24 lg:pt-28 pb-16">
+      <Waypoint marker="peak" className="pb-12">
+        <p className="font-mono text-sm uppercase tracking-[0.14em] text-camo-900/75">Software Engineer</p>
+        <h1 className="mt-4 text-[clamp(3.25rem,10.5vw,8.5rem)] font-extrabold leading-[0.9] tracking-[-0.03em]">
           Juan Salas
         </h1>
-
-        {/* Subtitle */}
-        <p className="flex items-center justify-center gap-2 flex-wrap text-xl sm:text-2xl text-camo-900/65 font-medium mb-4">
-          CS &amp; Applied Math ·&nbsp;
-          <span className="inline-flex items-center gap-1.5">
-            <Image
-              src="/images/wofford-terrier.png"
-              alt="Wofford College Terrier"
-              width={36}
-              height={36}
-              className="inline-block object-contain"
-            />
-            Wofford College
-          </span>
+        <p className="mt-5 text-xl sm:text-2xl font-medium">CS &amp; Applied Math · Wofford College</p>
+        <p className="mt-3 flex items-start gap-2.5 text-camo-900/75">
+          <span className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-accent" aria-hidden="true" />
+          Open for Spring 2027, Summer 2027, and Fall 2027 opportunities
         </p>
-
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <button
-            onClick={() => scrollTo('experience')}
-            className="w-full sm:w-auto px-7 py-3 bg-camo-700 text-cream font-medium rounded-lg hover:bg-camo-900 transition-colors text-base"
-          >
-            View Experience
-          </button>
-          <button
-            onClick={() => scrollTo('contact')}
-            className="w-full sm:w-auto px-7 py-3 border border-camo-700 text-camo-700 font-medium rounded-lg hover:bg-camo-700 hover:text-cream transition-colors text-base"
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a
+            href="#contact"
+            className="rounded-md bg-camo-900 px-6 py-3 font-medium text-cream transition-colors hover:bg-camo-700"
           >
             Contact Me
-          </button>
+          </a>
+          <div className="flex gap-6">
+            <a href="https://github.com/juanjbsalas" target="_blank" rel="noopener noreferrer" className={TEXT_LINK}>
+              GitHub
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+            <a href="https://linkedin.com/in/juanjbsalas" target="_blank" rel="noopener noreferrer" className={TEXT_LINK}>
+              LinkedIn
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </div>
         </div>
-      </div>
+      </Waypoint>
 
-      {/* Scroll indicator */}
-      <div
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1"
-        aria-hidden="true"
-      >
-        <span className="text-sm text-camo-900/65 tracking-widest uppercase">Scroll</span>
-        <div className="w-px h-8 bg-gradient-to-b from-camo-300 to-transparent" />
-      </div>
+      <ul>
+        {HIGHLIGHTS.map(({ company, role, dates }) => (
+          <li key={company}>
+            <Waypoint className="pb-6">
+              <div className="flex max-w-2xl flex-col gap-x-6 md:flex-row md:items-baseline md:justify-between">
+                <p>
+                  <span className="font-display text-xl font-bold">{company}</span>
+                  <span className="block text-camo-900/75 md:ml-3 md:inline">{role}</span>
+                </p>
+                <p className="whitespace-nowrap font-mono text-sm text-camo-900/75">{dates}</p>
+              </div>
+            </Waypoint>
+          </li>
+        ))}
+      </ul>
+      <Waypoint last>
+        <a href="#experience" className={`${TEXT_LINK} -mt-2`}>
+          View Experience
+          <ArrowDown size={14} aria-hidden="true" />
+        </a>
+      </Waypoint>
     </div>
   )
 }
