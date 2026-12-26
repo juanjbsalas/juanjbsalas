@@ -13,6 +13,7 @@ const config: Config = {
       colors: {
         cream: 'rgb(var(--cream) / <alpha-value>)',
         surface: 'rgb(var(--surface) / <alpha-value>)',
+        accent: 'rgb(var(--accent) / <alpha-value>)',
         camo: {
           100: 'rgb(var(--camo-100) / <alpha-value>)',
           300: 'rgb(var(--camo-300) / <alpha-value>)',
@@ -24,6 +25,7 @@ const config: Config = {
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
         display: ['var(--font-display)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
       animation: {
         'fade-up': 'fadeUp 0.7s ease forwards',

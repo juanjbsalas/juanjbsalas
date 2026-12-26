@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter, Space_Grotesk } from 'next/font/google'
+import { Bricolage_Grotesque, IBM_Plex_Mono, Inter } from 'next/font/google'
 import './globals.css'
 import CamoBackground from '@/components/CamoBackground'
 
@@ -9,9 +9,16 @@ const inter = Inter({
   display: 'swap',
 })
 
-const spaceGrotesk = Space_Grotesk({
+const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
   variable: '--font-display',
+  display: 'swap',
+})
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-mono',
   display: 'swap',
 })
 
@@ -67,7 +74,7 @@ export default function RootLayout({
 }) {
   return (
     // suppressHydrationWarning: the theme script below adds the `dark` class before React loads
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${bricolage.variable} ${plexMono.variable}`} suppressHydrationWarning>
       <head>
         {/* Apply the saved theme, or the system setting, before first paint to avoid a flash */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />

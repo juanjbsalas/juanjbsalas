@@ -12,6 +12,7 @@
     --camo-500: 122 139 82;   /* muted accent */
     --camo-700: 75 83 32;     /* primary accent */
     --camo-900: 30 34 16;     /* main text */
+    --accent: 15 106 148;     /* open-water blue: links, markers */
     color-scheme: light;
   }
 
@@ -24,6 +25,7 @@
     --camo-500: 142 159 98;
     --camo-700: 181 194 126;
     --camo-900: 236 238 224;
+    --accent: 124 199 242;
     color-scheme: dark;
   }
 
