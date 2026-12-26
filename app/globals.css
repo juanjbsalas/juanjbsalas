@@ -117,9 +117,9 @@ html[data-camo-paused='true'] .trail-rider {
   }
 }
 
-/* Highlighter stroke over the lower half of a quoted phrase, drawn as it scrolls into view (Recommendations.tsx) */
+/* Highlighter stroke over a quoted phrase, drawn as it scrolls into view (Recommendations.tsx) */
 .quote mark {
-  background: linear-gradient(transparent 50%, rgb(var(--accent) / 0.2) 50%) no-repeat;
+  background: linear-gradient(rgb(var(--accent) / 0.2), rgb(var(--accent) / 0.2)) no-repeat;
   color: inherit;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
