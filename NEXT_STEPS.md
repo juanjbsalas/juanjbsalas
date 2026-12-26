@@ -4,6 +4,7 @@ Improvements still to do on juansalas.dev, most important first.
 
 ## Check before or right after deploying
 
+- [ ] **Push `main` to deploy the company logos**, together with the next round of changes. Until then they're only committed locally.
 - [x] **Confirm the BMW and American Express numbers are OK to publish.** The Experience section now lists $150K+ projected savings (BMW) and $1.5M saved on the Devin AI contract (Amex). Some companies don't allow internal figures on public sites. If unsure, swap them for the result without the dollar amount.
 - [ ] **Enforce HTTPS.** In the GitHub repo, go to Settings → Pages and tick *Enforce HTTPS* once the certificate is issued.
 - [ ] **Test the link preview.** Paste `https://juansalas.dev` into [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) and check that the preview image shows.
