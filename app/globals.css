@@ -101,20 +101,62 @@
   to { clip-path: inset(0); }
 }
 
-/* The car on the trail, and the logo that lights up when it arrives (TrailRider.tsx) */
-html[data-camo-paused='true'] .trail-rider {
+/* The car on the trail and its crash into the BMW logo (TrailRider.tsx). */
+html[data-camo-paused='true'] :is(.trail-rider, .crash) {
   visibility: hidden;
 }
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-camo-paused='true']) [data-arrived='true'] {
-    animation: logo-arrive 900ms ease-in-out;
-  }
+.fire, .spark, .smoke {
+  opacity: 0;
 }
-@keyframes logo-arrive {
-  50% {
-    background-color: rgb(var(--accent));
-    transform: scale(1.15);
-  }
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+[data-crashed] .headlights {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The impact is at 340ms, just before the car's 360ms swerve ends */
+  html:not([data-camo-paused='true']) [data-crashed][data-company] { animation: logo-hit 900ms 340ms ease-out; }
+  html:not([data-camo-paused='true']) [data-crashed] .car { animation: car-crumple 500ms 340ms ease-out both; }
+  html:not([data-camo-paused='true']) [data-crashed] .spark { animation: spark 450ms 340ms cubic-bezier(0.23, 1, 0.32, 1); }
+  html:not([data-camo-paused='true']) [data-crashed] .fire { animation: fire 2.1s 400ms; }
+  html:not([data-camo-paused='true']) [data-crashed] .flame { animation: flicker 260ms 10 ease-in-out alternate; }
+  html:not([data-camo-paused='true']) [data-crashed] .smoke { animation: smoke 1.6s 1.95s ease-out; }
+  html:not([data-camo-paused='true']) [data-crashed] .smoke:nth-child(2) { animation-delay: 2.2s; }
+  html:not([data-camo-paused='true']) [data-crashed] .smoke:nth-child(3) { animation-delay: 2.55s; }
+  html:not([data-camo-paused='true']) [data-crashed] .flame:nth-child(2) { animation-direction: alternate-reverse; }
+}
+@keyframes logo-hit {
+  12% { transform: translate(7px, 3px) rotate(18deg); }
+  35% { transform: translate(-2px, -1px) rotate(-9deg); }
+  58% { transform: translate(1px, 0) rotate(5deg); }
+  80% { transform: rotate(-2deg); }
+}
+/* Shortens the car toward its nose, then settles slightly dented */
+@keyframes car-crumple {
+  20% { transform: scale(1.1, 0.78); }
+  55% { transform: translateY(-3px) scale(1, 0.94); }
+  100% { transform: translateY(-1px) scale(1.03, 0.9); }
+}
+@keyframes spark {
+  0% { opacity: 1; transform: none; }
+  60% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-20px); }
+}
+@keyframes fire {
+  0% { opacity: 0; transform: scale(0.5); }
+  8%, 70% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: scale(0.5); }
+}
+@keyframes flicker {
+  from { transform: scale(1.04, 0.86) skewX(-4deg); }
+  to { transform: scale(0.94, 1.1) skewX(5deg); }
+}
+@keyframes smoke {
+  0% { opacity: 0; transform: none; }
+  25% { opacity: 0.4; }
+  100% { opacity: 0; transform: translateY(-46px) scale(1.5); }
 }
 
 /* Highlighter stroke over a quoted phrase, drawn as it scrolls into view (Recommendations.tsx) */
