@@ -52,7 +52,7 @@ export default function Experience() {
   return (
     <SectionWrapper id="experience">
       <Waypoint drawOnScroll className="pb-8">
-        <SectionLabel number="01">Experience</SectionLabel>
+        <SectionLabel>Experience</SectionLabel>
       </Waypoint>
       <Timeline items={EXPERIENCE} />
     </SectionWrapper>

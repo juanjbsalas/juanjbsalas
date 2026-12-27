@@ -61,7 +61,7 @@ export default function Recommendations() {
   return (
     <SectionWrapper id="recommendations">
       <Waypoint drawOnScroll className="pb-8">
-        <SectionLabel number="02">Recommendations</SectionLabel>
+        <SectionLabel>Recommendations</SectionLabel>
       </Waypoint>
       {RECOMMENDATIONS.map(({ name, title, company, meta, href, image, highlight, pullQuote, paragraphs }, i) => {
         const [beforeMark, afterMark] = (pullQuote ?? paragraphs[0]).split(highlight)
