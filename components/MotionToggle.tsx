@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { Pause, Play } from 'lucide-react'
 
-/** Pauses the drifting background and ends the hero title's lap. ContourField and RotatingTitle read the flag on <html>. */
+/** Pauses the drifting contours, the hero title's lap and the trail car. They all read the flag on <html>. */
 export default function MotionToggle() {
   const [paused, setPaused] = useState(false)
 

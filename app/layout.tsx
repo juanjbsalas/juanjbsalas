@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Bricolage_Grotesque, IBM_Plex_Mono, Inter } from 'next/font/google'
+import { Bricolage_Grotesque, IBM_Plex_Mono, Inter, Unbounded } from 'next/font/google'
 import './globals.css'
 import ContourField from '@/components/camo/ContourField'
 
@@ -19,6 +19,13 @@ const plexMono = IBM_Plex_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
   variable: '--font-mono',
+  display: 'swap',
+})
+
+const unbounded = Unbounded({
+  subsets: ['latin'],
+  weight: '800',
+  variable: '--font-name',
   display: 'swap',
 })
 
@@ -74,7 +81,7 @@ export default function RootLayout({
 }) {
   return (
     // suppressHydrationWarning: the theme script below adds the `dark` class before React loads
-    <html lang="en" className={`${inter.variable} ${bricolage.variable} ${plexMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${bricolage.variable} ${plexMono.variable} ${unbounded.variable}`} suppressHydrationWarning>
       <head>
         {/* Apply the saved theme, or the system setting, before first paint to avoid a flash */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />

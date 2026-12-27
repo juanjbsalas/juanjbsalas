@@ -1,3 +1,4 @@
+import ContourName from '@/components/camo/ContourName'
 import RotatingTitle from '@/components/RotatingTitle'
 import TextLink from '@/components/TextLink'
 import Waypoint from '@/components/Waypoint'
@@ -11,8 +12,9 @@ export default function Hero() {
         <p className="font-mono text-lg/5 font-medium uppercase tracking-[0.1em] sm:text-xl/5">
           <RotatingTitle />
         </p>
-        <h1 className="mt-4 text-[clamp(3.25rem,10.5vw,8.5rem)] font-extrabold leading-[0.9] tracking-[-0.03em]">
+        <h1 className="relative mt-4 w-fit font-name text-[clamp(2rem,10.5vw,7.25rem)] font-extrabold leading-[0.9] tracking-[-0.04em]">
           Juan Salas
+          <ContourName />
         </h1>
         <p className="mt-5 text-lg text-camo-900/75 sm:text-xl">
           Computer Science &amp; Applied Mathematics
