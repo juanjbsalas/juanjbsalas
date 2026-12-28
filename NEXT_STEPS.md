@@ -4,6 +4,8 @@ Improvements still to do on juansalas.dev, most important first.
 
 ## Check before or right after deploying
 
+- [ ] **Replace the bus accessibility report before pushing.** Overwrite `public/papers/spartanburg-bus-accessibility.pdf` with a corrected export and keep the file name. The cover says "Bus Sytem" and "December 27, 2026" (should be May 2024), and the walking-distance formula gives 965 m where 1.21 m/s × 15 min is 1,089 m.
+- [ ] **Name the community partner on the bus accessibility page.** Find out who brought the problem to MATH 320 and who Elizabeth Jordan and Michael Long (map credits) are, then update the "Why it matters" and "Team and credits" sections of `app/projects/spartanburg-bus-accessibility/page.tsx`.
 - [x] **Push `main` to deploy the company logos**, together with the next round of changes. Until then they're only committed locally.
 - [x] **Confirm the BMW and American Express numbers are OK to publish.** The Experience section now lists $150K+ projected savings (BMW) and $1.5M saved on the Devin AI contract (Amex). Some companies don't allow internal figures on public sites. If unsure, swap them for the result without the dollar amount.
 - [ ] **Enforce HTTPS.** In the GitHub repo, go to Settings → Pages and tick *Enforce HTTPS* once the certificate is issued.
