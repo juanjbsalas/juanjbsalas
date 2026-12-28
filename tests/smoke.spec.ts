@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test'
 
 const PAGES = [
   { path: '/', status: 200 },
+  { path: '/projects/spartanburg-bus-accessibility/', status: 200 },
   { path: '/does-not-exist/', status: 404 },
 ]
 // Must match SECTION_IDS in components/Navbar.tsx
@@ -71,15 +72,17 @@ test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
 
   // axe skips invisible content, so this also guards the checks above
-  test('all sections are visible without scrolling', async ({ page }) => {
-    await page.goto('/')
-    const content = page.locator('main section, main :is(h1, h2, h3)')
-    expect(await content.count()).toBeGreaterThan(SECTION_IDS.length)
-    const hidden = await content.evaluateAll((elements) =>
-      elements
-        .filter((el) => !el.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
-        .map((el) => el.id || el.textContent)
-    )
-    expect(hidden).toEqual([])
-  })
+  for (const { path } of PAGES.filter(({ status }) => status === 200)) {
+    test(`all sections of ${path} are visible without scrolling`, async ({ page }) => {
+      await page.goto(path)
+      const content = page.locator('main section, main :is(h1, h2, h3)')
+      expect(await content.count()).toBeGreaterThan(SECTION_IDS.length)
+      const hidden = await content.evaluateAll((elements) =>
+        elements
+          .filter((el) => !el.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+          .map((el) => el.id || el.textContent)
+      )
+      expect(hidden).toEqual([])
+    })
+  }
 })
