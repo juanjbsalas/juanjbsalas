@@ -66,6 +66,43 @@ const SMART_KOOZIE: Project = {
 
 const OTHER_PROJECTS: Project[] = [
   {
+    title: 'Spartanburg Bus Accessibility',
+    label: 'Wofford College',
+    highlight: 'Research',
+    description:
+      'A scoring model that rates a bus stop in Spartanburg, SC by the grocery stores, pharmacies, medical facilities and other services within a 0.6-mile walk. Built with four classmates in a mathematical modeling course and presented to community members. A shopping-district stop scored 74; a residential stop scored 36.',
+    tech: ['Python', 'pandas', 'Matplotlib', 'Excel'],
+    containSlides: true, // maps and a table, which lose their legends when cropped
+    slidesOnPhones: true,
+    slides: [
+      {
+        src: '/images/bus-accessibility/presenting.webp',
+        alt: 'Caroline Kirk and Juan Salas standing on either side of their research poster, Maximizing Accessibility in Spartanburg’s Bus System',
+      },
+      {
+        src: '/images/bus-accessibility/dorman-centre.webp',
+        alt: 'Map of the 0.6-mile circle around the Dorman Centre stop, crowded with markers for restaurants, retail stores and grocery stores',
+      },
+      {
+        src: '/images/bus-accessibility/south-liberty.webp',
+        alt: 'Map of the 0.6-mile circle around the South Liberty stop, where most of the few markers are places of worship',
+      },
+      {
+        src: '/images/bus-accessibility/grocery-coverage.webp',
+        alt: 'Map of Spartanburg’s eight bus routes with a 0.6-mile circle around every stop and a marker for every grocery store',
+      },
+      {
+        src: '/images/bus-accessibility/model.webp',
+        alt: 'Table of points per service, from 10 for a grocery store down to 1 for restaurants, above the scoring equation P = 10g + 9p + 5m + 4t + 3l + 2c + 2s + r',
+      },
+      {
+        src: '/images/bus-accessibility/dataset.webp',
+        alt: 'Spreadsheet of hand-collected medical facilities in Spartanburg with their type and address',
+      },
+    ],
+    researchUrl: '/projects/spartanburg-bus-accessibility/',
+  },
+  {
     title: 'Planora',
     description:
       'A travel planning website for exploring destinations and organizing trip itineraries. Features destination browsing, trip scheduling, and a clean, map-friendly UI.',
@@ -99,7 +136,7 @@ export default function Projects() {
       <Waypoint drawOnScroll className="pb-8">
         <SectionLabel>Projects</SectionLabel>
         <p className="mt-3 max-w-xl text-lg text-camo-900/75">
-          A selection of projects across web development and embedded systems.
+          A selection of projects across web development, embedded systems and mathematical modeling.
         </p>
       </Waypoint>
       <Waypoint marker="peak" drawOnScroll className="pb-12">

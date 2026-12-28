@@ -9,10 +9,14 @@ export interface Project {
   tech?: string[]
   slides?: Slide[]
   containSlides?: boolean
+  /** Row cards hide their slides on phones unless this is set */
+  slidesOnPhones?: boolean
   /** Small line above the title, such as the event, with an accented second part */
   label?: string
   highlight?: string
   tagline?: string
+  /** Path of the project's research summary page on this site */
+  researchUrl?: string
   githubUrl?: string
   liveUrl?: string
   /** Shown with a lock icon when details can't be shared */
@@ -34,7 +38,7 @@ const LAYOUT = {
 }
 
 export default function ProjectCard({ project, variant = 'card' }: ProjectCardProps) {
-  const { title, description, tech, slides, containSlides, label, highlight, tagline, githubUrl, liveUrl, privateNote } = project
+  const { title, description, tech, slides, containSlides, slidesOnPhones, label, highlight, tagline, researchUrl, githubUrl, liveUrl, privateNote } = project
   const featured = variant === 'featured'
 
   return (
@@ -48,7 +52,7 @@ export default function ProjectCard({ project, variant = 'card' }: ProjectCardPr
       )}
       <div className={`relative grid rounded-lg border border-camo-500 bg-surface ${LAYOUT[variant]}`}>
         {slides && (
-          <div className={variant === 'row' ? 'hidden sm:block' : ''}>
+          <div className={variant === 'row' && !slidesOnPhones ? 'hidden sm:block' : ''}>
             <Screenshots title={title} slides={slides} contain={containSlides} />
           </div>
         )}
@@ -75,8 +79,9 @@ export default function ProjectCard({ project, variant = 'card' }: ProjectCardPr
               {privateNote}
             </p>
           )}
-          {(githubUrl || liveUrl) && (
+          {(researchUrl || githubUrl || liveUrl) && (
             <div className="flex flex-wrap gap-x-6">
+              {researchUrl && <TextLink href={researchUrl}>Research summary</TextLink>}
               {githubUrl && <TextLink href={githubUrl}>Code</TextLink>}
               {liveUrl && <TextLink href={liveUrl}>Live site</TextLink>}
             </div>
