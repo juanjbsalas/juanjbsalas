@@ -66,6 +66,39 @@ const SMART_KOOZIE: Project = {
 
 const OTHER_PROJECTS: Project[] = [
   {
+    title: 'Upstate SC Energy System Model',
+    label: 'Wofford College',
+    highlight: 'Research',
+    description:
+      'A SysML model of the electrical grid that serves 18 counties of Upstate South Carolina: 76 generating facilities, the transmission lines and substations that connect them, 32 power providers and more than 1.5 million customers. Built with two other students under Dr. John MacCarthy on a South Carolina EPSCoR award and reviewed by advisors from Duke Energy Carolinas and three other organizations. My part was storage, customers and the environment.',
+    tech: ['SysML', 'Magic Systems of Systems Architect', 'Systems engineering'],
+    containSlides: true, // diagrams, which lose their labels when cropped
+    slidesOnPhones: true,
+    slides: [
+      {
+        src: '/images/upstate-energy-system-model/grid-map.webp',
+        alt: 'Map of the Upstate South Carolina counties covered with small boxes joined by thin lines: one box for each power plant, storage facility, transmission line and substation in the model',
+      },
+      {
+        src: '/images/upstate-energy-system-model/grid-detail.webp',
+        alt: 'Close-up of the model over Oconee and Pickens counties: blocks for the Bad Creek and Jocassee pumped-storage facilities, transmission lines and substations, each listing its attribute values',
+      },
+      {
+        src: '/images/upstate-energy-system-model/domain.webp',
+        alt: 'SysML block definition diagram of the domain: the energy system with its generation, storage, transmission line and distribution elements, the actors and the environment',
+      },
+      {
+        src: '/images/upstate-energy-system-model/interfaces.webp',
+        alt: 'SysML internal block diagram: the energy system sends power to users and exchanges data, commands, fuel, water, weather, CO2 and other pollutants with power companies, fuel providers and the physical environment',
+      },
+      {
+        src: '/images/upstate-energy-system-model/environment.webp',
+        alt: 'SysML block definition diagram of the environment: power company, fuel providers, construction companies, maintenance companies and the physical environment, each with its attributes',
+      },
+    ],
+    researchUrl: '/projects/upstate-energy-system-model/',
+  },
+  {
     title: 'Spartanburg Bus Accessibility',
     label: 'Wofford College',
     highlight: 'Research',
@@ -136,7 +169,7 @@ export default function Projects() {
       <Waypoint drawOnScroll className="pb-8">
         <SectionLabel>Projects</SectionLabel>
         <p className="mt-3 max-w-xl text-lg text-camo-900/75">
-          A selection of projects across web development, embedded systems and mathematical modeling.
+          A selection of projects across web development, embedded systems, mathematical modeling and systems engineering.
         </p>
       </Waypoint>
       <Waypoint marker="peak" drawOnScroll className="pb-12">
