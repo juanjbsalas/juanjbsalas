@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test'
 const PAGES = [
   { path: '/', status: 200 },
   { path: '/projects/spartanburg-bus-accessibility/', status: 200 },
+  { path: '/projects/upstate-energy-system-model/', status: 200 },
   { path: '/does-not-exist/', status: 404 },
 ]
 // Must match SECTION_IDS in components/Navbar.tsx

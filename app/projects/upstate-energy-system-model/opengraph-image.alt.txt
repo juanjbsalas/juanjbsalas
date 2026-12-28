@@ -1,0 +1,1 @@
+Diagram of the Upstate South Carolina electrical grid model: boxes for power plants, transmission lines and substations over a map of the counties
